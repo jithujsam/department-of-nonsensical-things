@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Mail } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Mail, Sparkles } from 'lucide-react';
 import {
   ARCHIVE_TIMELINE,
   EMPLOYEES,
@@ -11,20 +11,24 @@ import { SoonishLogo } from '../components/SoonishLogo';
 
 export function HomePage() {
   const [activeCategory, setActiveCategory] = useState(ENVELOPE_CATEGORIES[0].key);
+  const [stampKey, setStampKey] = useState(0);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [showIntegrationNote, setShowIntegrationNote] = useState(false);
 
   const currentItem =
     ENVELOPE_CATEGORIES.find((item) => item.key === activeCategory) || ENVELOPE_CATEGORIES[0];
 
-  const handleJoinClick = () => {
-    setShowIntegrationNote(true);
+  const handleSelectCategory = (key) => {
+    setActiveCategory(key);
+    setStampKey((k) => k + 1);
   };
 
   return (
     <>
       {/* =================================================================
-          SECTION 1: HERO
+          SECTION 1: HERO — INTERACTIVE ENVELOPE
           ================================================================= */}
       <section className="hero" id="top">
         <div className="container hero-grid">
@@ -59,21 +63,46 @@ export function HomePage() {
               </div>
             </div>
 
-            <p className="mono" style={{ marginTop: '1.15rem', fontSize: '0.72rem', color: 'var(--muted)' }}>
-              First batch limited to 10 correspondents · Dispatches 10 January 2027
-            </p>
+            <div style={{ marginTop: '1.15rem', display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+              <span className="crooked-stamp">Founding Batch: 10</span>
+              <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>
+                First dispatch: 10 January 2027
+              </span>
+            </div>
           </div>
 
           <div className="hero-visual">
-            <div className="envelope-frame">
-              <img
-                src="/images/envelope-flatlay.jpg"
-                alt="Monthly physical envelope and printed correspondence from The Department of Miscellaneous Affairs"
-              />
-            </div>
-            <div className="hero-stamp-meta">
-              DISPATCH 01 · JAN 2027
-            </div>
+            <button
+              type="button"
+              onClick={() => setEnvelopeOpen((o) => !o)}
+              aria-label={envelopeOpen ? 'Close envelope note' : 'Peek inside the envelope'}
+              style={{
+                display: 'block',
+                width: '100%',
+                padding: 0,
+                background: 'none',
+                border: 'none',
+                textAlign: 'left',
+              }}
+            >
+              <div className="envelope-frame">
+                <img
+                  src="/images/dma-hero-envelope.jpg"
+                  alt="An open kraft brown envelope spilling olive green mini-zines, postcards, puzzles, twine-tied booklets, and a rubber stamp"
+                />
+              </div>
+              <div className="hero-stamp-meta">
+                {envelopeOpen ? 'STAMPED · PEEKING INSIDE' : 'CLICK TO PEEK INSIDE ↗'}
+              </div>
+            </button>
+
+            {envelopeOpen && (
+              <div className="secret-note">
+                “Enclosed: one letter from the desk of the Department Head, three things you didn’t
+                know you needed to read, and a very politely crooked stamp.” — <em>R.N.</em>
+              </div>
+            )}
+
             <div className="hero-seal-badge" aria-hidden="true">
               <img
                 src="/images/dnt-stamp.png"
@@ -86,19 +115,33 @@ export function HomePage() {
       </section>
 
       {/* =================================================================
-          SECTION 2: EXPLORE THE DEPARTMENT
+          SECTION 2: EXPLORE THE DEPARTMENT — ARCHIVE & REDACTED NOTE
           ================================================================= */}
       <section className="section section-raised" id="department">
         <div className="container">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
-            <span>Section 02 · Archive Record</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <div className="eyebrow">
+                <span className="eyebrow-dot" />
+                <span>Room 02 · Archive Record</span>
+              </div>
+              <h2 className="section-title">Explore the department</h2>
+            </div>
+            <span className="crooked-stamp kraft">File Status: Forgotten</span>
           </div>
-          <h2 className="section-title">Explore the department</h2>
+
           <p className="section-sub">
-            An imaginary government department that was somehow forgotten by the rest of the
-            administration—yet never stopped filing reports. The department is fictional. The mail
-            is real.
+            An imaginary government department that quietly slipped off the official map—{' '}
+            <button
+              type="button"
+              onClick={() => setRevealed((r) => !r)}
+              className={`redacted${revealed ? ' revealed' : ''}`}
+              style={{ border: 'none', font: 'inherit' }}
+              title="Click to reveal redacted note"
+            >
+              somewhere between a misplaced stapler and an extended tea break
+            </button>
+            . Click the blacked-out text to inspect the margin note.
           </p>
 
           <div className="archive-grid">
@@ -114,38 +157,38 @@ export function HomePage() {
       </section>
 
       {/* =================================================================
-          SECTION 3: MEET THE EMPLOYEES
+          SECTION 3: MEET THE EMPLOYEES — STAFF NOTICEBOARD
           ================================================================= */}
       <section className="section" id="employees">
         <div className="container">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            <span>Section 03 · Staff Roster</span>
+            <span>Room 03 · Staff Noticeboard</span>
           </div>
           <h2 className="section-title">Meet the employees</h2>
           <p className="section-sub">
-            Alongside a monthly letter from the Department Head, every envelope carries a small
-            contribution from these four desk-bound characters from our project archive.
+            Pinned directly from the corridor noticeboard. Every monthly envelope carries a letter
+            from the Department Head alongside one small contribution from each of these four.
           </p>
 
-          <div className="grid-2" style={{ marginTop: '2.25rem' }}>
+          <div className="noticeboard-grid">
             {EMPLOYEES.map((emp) => (
-              <article key={emp.id} className="emp-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem' }}>
-                  <div className="emp-avatar">{emp.initials}</div>
-                  <div>
-                    <h3 style={{ fontSize: '1.35rem' }}>{emp.name}</h3>
-                    <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--kraft-deep)' }}>
-                      {emp.role}
-                    </div>
-                  </div>
+              <article key={emp.id} className="pin-card">
+                <span className="tape-strip" aria-hidden="true" />
+                <div className="pin-portrait">
+                  <img src={emp.portrait} alt={`Illustrated portrait of ${emp.name}`} />
                 </div>
-                <p style={{ fontSize: '0.95rem', color: 'var(--ink-soft)' }}>{emp.bio}</p>
-                <p style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
-                  <strong style={{ color: 'var(--ink)' }}>Monthly contribution:</strong>{' '}
-                  {emp.contribution}
+                <h3 style={{ fontSize: '1.22rem' }}>{emp.name}</h3>
+                <div className="mono" style={{ fontSize: '0.68rem', color: 'var(--kraft-deep)', marginTop: '0.2rem' }}>
+                  {emp.role}
+                </div>
+                <p style={{ fontSize: '0.84rem', color: 'var(--ink-soft)', marginTop: '0.55rem' }}>
+                  <strong>Habit:</strong> {emp.habit}
                 </p>
-                <p className="emp-quote">{emp.line}</p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
+                  <strong>Desk object:</strong> {emp.object}
+                </p>
+                <p className="hand-note">{emp.line}</p>
               </article>
             ))}
           </div>
@@ -153,18 +196,17 @@ export function HomePage() {
       </section>
 
       {/* =================================================================
-          SECTION 4: WHAT'S INSIDE THE ENVELOPE?
+          SECTION 4: WHAT'S INSIDE — UNBOXING DESK
           ================================================================= */}
       <section className="section section-tint" id="inside">
         <div className="container">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            <span>Section 04 · Monthly Contents</span>
+            <span>Room 04 · The Unboxing Desk</span>
           </div>
           <h2 className="section-title">What’s inside the envelope?</h2>
           <p className="section-sub">
-            Something interesting arrives at your doorstep every month. You never quite know what
-            you’ll find inside—only that it was made to be opened slowly.
+            Pick a folder below to inspect what lands on your doorstep each month.
           </p>
 
           <div className="contents-tabs" role="tablist" aria-label="Envelope contents">
@@ -175,7 +217,7 @@ export function HomePage() {
                 role="tab"
                 aria-selected={activeCategory === cat.key}
                 className={`contents-tab${activeCategory === cat.key ? ' active' : ''}`}
-                onClick={() => setActiveCategory(cat.key)}
+                onClick={() => handleSelectCategory(cat.key)}
               >
                 {cat.label}
               </button>
@@ -187,38 +229,32 @@ export function HomePage() {
               <img src={currentItem.image} alt={`${currentItem.label} — ${currentItem.title}`} />
             </div>
             <div>
-              <span className="tag tag-kraft">{currentItem.itemTag}</span>
-              <h3 style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.25rem)', marginTop: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+                <span className="tag tag-kraft">{currentItem.itemTag}</span>
+                <span key={stampKey} className="crooked-stamp animated">
+                  Approved · {currentItem.label}
+                </span>
+              </div>
+              <h3 style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.25rem)', marginTop: '0.95rem' }}>
                 {currentItem.title}
               </h3>
               <p style={{ marginTop: '0.85rem', fontSize: '1.02rem', color: 'var(--ink-soft)', lineHeight: 1.65 }}>
                 {currentItem.description}
               </p>
-              <div style={{ marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                {ENVELOPE_CATEGORIES.map((c) => (
-                  <span
-                    key={c.key}
-                    className={`tag${c.key === activeCategory ? '' : ' tag-kraft'}`}
-                    style={{ opacity: c.key === activeCategory ? 1 : 0.55 }}
-                  >
-                    {c.label}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* =================================================================
-          SECTION 5: SUBSCRIPTION & FOUNDING SUBSCRIBERS
+          SECTION 5: RECRUITMENT NOTICE (FOUNDING 10)
           ================================================================= */}
       <section className="section" id="join">
         <div className="container">
-          <div className="founding-card">
+          <div className="recruitment-notice">
             <div>
-              <span className="tag">Founding Batch · Open</span>
-              <h2 className="section-title" style={{ marginTop: '0.9rem' }}>
+              <span className="crooked-stamp">Official Recruitment Notice</span>
+              <h2 className="section-title" style={{ marginTop: '1.15rem' }}>
                 The department is looking for its first 10 correspondents.
               </h2>
               <p className="section-sub">
@@ -241,6 +277,10 @@ export function HomePage() {
                   <div className="spec-val">{FOUNDING_BATCH.batchSize} subscribers</div>
                 </div>
               </div>
+
+              <span className="notice-margin">
+                * Please note: no actual government clearance required.
+              </span>
             </div>
 
             <div className="founding-action-box">
@@ -264,9 +304,9 @@ export function HomePage() {
                 type="button"
                 className="btn btn-primary"
                 style={{ width: '100%' }}
-                onClick={handleJoinClick}
+                onClick={() => setShowIntegrationNote(true)}
               >
-                Join the Department <ArrowRight size={17} />
+                <Sparkles size={16} /> Join the Department
               </button>
 
               {showIntegrationNote && (
@@ -283,7 +323,7 @@ export function HomePage() {
                   }}
                 >
                   <strong>Payment integration pending.</strong> No payment has been processed. This
-                  button is ready to connect directly to your live checkout provider.
+                  button is ready to connect to your live checkout provider.
                 </div>
               )}
             </div>
@@ -292,18 +332,17 @@ export function HomePage() {
       </section>
 
       {/* =================================================================
-          SECTION 6: FAQ
+          SECTION 6: FAQ — INQUIRY DESK
           ================================================================= */}
       <section className="section section-raised" id="faq">
         <div className="container">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            <span>Section 06 · Official Inquiries</span>
+            <span>Room 06 · Inquiry Desk</span>
           </div>
           <h2 className="section-title">Frequently asked questions</h2>
           <p className="section-sub">
-            Straight answers about the department, the envelopes, and what is still being finalised
-            before dispatch.
+            Straight answers filed cleanly in order of curiosity.
           </p>
 
           <div className="faq-list">
@@ -317,7 +356,12 @@ export function HomePage() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                   >
-                    <span>{item.q}</span>
+                    <span style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
+                      <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--kraft-deep)', flexShrink: 0 }}>
+                        INQ-{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.q}</span>
+                    </span>
                     <ChevronDown
                       size={20}
                       style={{
