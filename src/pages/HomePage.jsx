@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Mail, Sparkles } from 'lucide-react';
 import {
   ARCHIVE_TIMELINE,
@@ -24,6 +24,26 @@ export function HomePage() {
     setActiveCategory(key);
     setStampKey((k) => k + 1);
   };
+
+  useEffect(() => {
+    const targets = document.querySelectorAll('.archive-card, .pin-card, .contents-showcase, .recruitment-notice');
+    targets.forEach((el) => el.classList.add('reveal'));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>

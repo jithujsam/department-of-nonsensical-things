@@ -773,6 +773,36 @@ p {
     bottom: -12px;
     left: 12px;
   }
+  .announcement-bar {
+    font-size: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.4;
+  }
+  .header-inner {
+    height: 60px;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+  .contents-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .contents-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .faq-trigger {
+    font-size: 1.05rem;
+    padding: 1rem 0;
+  }
 }
 
 /* =====================================================================
@@ -942,4 +972,172 @@ p {
     transform: none !important;
   }
 }
+
+/* =====================================================================
+   LIFE & MICRO-ANIMATIONS (RESPECTS REDUCED MOTION)
+   ===================================================================== */
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes noteUnfold {
+  from { opacity: 0; transform: translateY(-8px) rotate(-1.5deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-0.8deg); }
+}
+
+@keyframes faqReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes shimmerHint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+/* Scroll-triggered reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Live pulsing dot on eyebrow */
+.eyebrow-dot {
+  animation: dotPulse 2.8s ease-in-out infinite;
+}
+
+/* Hero envelope hover & float */
+.envelope-frame {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.hero-visual button:hover .envelope-frame {
+  transform: translateY(-5px) rotate(-0.8deg);
+  box-shadow: 0 30px 70px rgba(34, 39, 29, 0.14);
+}
+
+.hero-seal-badge {
+  animation: softFloat 5.5s ease-in-out infinite;
+  transition: transform 0.3s var(--ease);
+}
+
+.hero-visual:hover .hero-seal-badge {
+  animation-play-state: paused;
+  transform: scale(1.06) rotate(4deg);
+}
+
+.hero-stamp-meta {
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.hero-visual button:hover .hero-stamp-meta {
+  transform: translateY(-2px);
+  background: var(--paper-raised);
+}
+
+/* Secret note smooth unfold */
+.secret-note {
+  animation: noteUnfold 0.36s var(--ease) forwards;
+}
+
+/* Crooked stamp playful tilt on hover */
+.crooked-stamp {
+  transition: transform 0.22s var(--ease);
+}
+
+.crooked-stamp:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.crooked-stamp.kraft:hover {
+  transform: rotate(1deg) scale(1.04);
+}
+
+/* Subtle redacted hint */
+.redacted:not(.revealed) {
+  animation: shimmerHint 3.2s ease-in-out infinite;
+}
+
+/* Noticeboard portrait zoom & tape lift */
+.pin-portrait img {
+  transition: transform 0.4s var(--ease);
+}
+
+.pin-card:hover .pin-portrait img {
+  transform: scale(1.04);
+}
+
+.tape-strip {
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.pin-card:hover .tape-strip {
+  transform: translateX(-50%) rotate(1deg) translateY(-2px);
+  opacity: 0.85;
+}
+
+/* Archive card lift */
+.archive-card {
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.archive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--kraft);
+  box-shadow: 0 12px 26px rgba(34, 39, 29, 0.06);
+}
+
+/* Unboxing photo smooth swap & hover */
+.contents-photo img {
+  transition: transform 0.45s var(--ease);
+}
+
+.contents-showcase:hover .contents-photo img {
+  transform: scale(1.03);
+}
+
+/* Button arrow nudge */
+.btn svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* FAQ answer fade */
+.faq-answer {
+  animation: faqReveal 0.28s var(--ease) forwards;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 
