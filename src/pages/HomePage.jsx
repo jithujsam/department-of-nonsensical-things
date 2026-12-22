@@ -117,26 +117,28 @@ export function HomePage() {
 
           <div
             style={{
-              background: 'var(--butter-bg)',
+              background: 'var(--paper)',
               border: 'var(--border)',
               boxShadow: 'var(--shadow)',
-              padding: 32,
+              padding: 14,
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center',
-              textAlign: 'center',
-              gap: 14,
+              gap: 10,
             }}
           >
-            <DepartmentSeal size={116} />
-            <p className="mono" style={{ fontSize: 11.5, letterSpacing: '0.1em', fontWeight: 600 }}>
-              OFFICIAL DEPARTMENTAL STAMP
-            </p>
-            <p style={{ fontSize: 15, color: 'var(--ink-soft)', maxWidth: 340 }}>
-              Stamped on every letter, envelope, and reply card from The Department of Nonsensical
-              Things.
-            </p>
-            <span className="tag tag-forest">Motto: Nothing Too Trivial.</span>
+            <img
+              src="/images/dnt-stamping-trials.png"
+              alt="Stamping trials sheet from 14 Oct 1974 showing the official purple rubber stamp of The Department of Nonsensical Things"
+              style={{
+                width: '100%',
+                border: 'var(--border)',
+                mixBlendMode: 'multiply',
+              }}
+            />
+            <div className="hero-product-caption">
+              <span>STAMPING TRIALS — 14 OCT 1974</span>
+              <span>NOTHING TOO TRIVIAL</span>
+            </div>
           </div>
         </div>
       </section>
@@ -468,7 +470,7 @@ export function HomePage() {
       <section className="section" style={{ background: 'var(--forest)', color: '#fffdf8', borderBottom: 'none' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 680 }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
-            <DepartmentSeal size={74} />
+            <DepartmentSeal size={88} onDark />
           </div>
           <h2 className="section-title" style={{ color: '#fffdf8', marginBottom: 16 }}>
             The department would like to hear from you.

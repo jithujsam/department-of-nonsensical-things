@@ -123,7 +123,7 @@ export function Layout() {
                 Something to look forward to.
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <DepartmentSeal size={40} />
+                <DepartmentSeal size={48} onDark />
                 <p style={{ fontSize: 13.5, color: '#d7d2c6', maxWidth: 320 }}>
                   First product: <strong>The Department of Nonsensical Things</strong> (Est. 1924).
                   Motto: <em>“Nothing Too Trivial.”</em>
