@@ -1,15 +1,25 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, ShoppingBag, Mail } from 'lucide-react';
+import { ArrowRight, Check, ShoppingBag } from 'lucide-react';
 import {
   PRICING_PLANS,
   ENVELOPE_CATEGORIES,
-  CLOSER_LOOK_ITEMS,
   EMPLOYEES,
   PREVIOUS_EDITIONS,
   formatINR,
 } from '../data/departmentData';
 import { useCart } from '../context/CartContext';
+import { DepartmentSeal } from '../components/DepartmentSeal';
+
+const HEAD_OF_DEPT = {
+  id: 'head',
+  name: 'A. K. Subramanian',
+  role: 'Head of Department',
+  initials: 'AKS',
+  color: 'var(--ink)',
+  bio: 'Acting Head since anyone remembers. Writes the opening letter each month and firmly believes nothing is too trivial to document.',
+  line: '“Quite unnecessary, really. That’s why it matters.”',
+};
 
 export function HomePage() {
   const [selectedPlanId, setSelectedPlanId] = useState('quarterly');
@@ -31,32 +41,40 @@ export function HomePage() {
 
   return (
     <>
-      {/* SECTION 3 — Product Hero */}
+      {/* HERO SECTION */}
       <section className="hero-section">
         <div className="container hero-grid">
           <div>
-            <span className="tag tag-marigold">January 2027 Drop Open</span>
-            <h1 className="hero-title">Something unusual is coming in the mail.</h1>
-            <p className="hero-copy">
-              A monthly envelope of peculiar discoveries, interesting reads, little puzzles and
-              things worth keeping — sent to your real-world mailbox across India.
+            <span className="tag tag-marigold">SOONISH Presents • Est. 1924</span>
+            <h1 className="hero-title">What if someone sent you something interesting every month?</h1>
+            <p className="hero-copy" style={{ marginBottom: 14 }}>
+              We created an imaginary government department called{' '}
+              <strong>The Department of Nonsensical Things</strong>. It was established to
+              investigate matters that were perhaps too trivial for everyone else.
+            </p>
+            <p className="hero-copy" style={{ fontSize: 16 }}>
+              Its employees are still working, and they’ve recently started writing to ordinary
+              people. Every month, they send you an envelope containing peculiar discoveries,
+              interesting reads, little puzzles, things worth keeping and occasional surprises.
+              <br />
+              <em>Quite unnecessary, really. But that’s rather the point.</em>
             </p>
             <div className="hero-price-row">
               <span className="hero-price">{formatINR(499)}</span>
-              <span className="hero-price-note">/ month • Free shipping in India</span>
+              <span className="hero-price-note">Monthly correspondence starting at ₹499</span>
             </div>
             <div className="hero-cta-row">
               <a href="#subscribe" className="btn btn-primary">
                 JOIN THE MAIL CLUB <ArrowRight size={17} />
               </a>
-              <a href="#inside" className="btn">
-                See What’s Inside
+              <a href="#receive" className="btn">
+                See What You Receive
               </a>
             </div>
             <div className="hero-perks">
-              <span>✓ 5 categories every month</span>
-              <span>✓ Zero screens required</span>
-              <span>✓ Cancel or gift anytime</span>
+              <span>✓ Real physical mail</span>
+              <span>✓ Free shipping in India</span>
+              <span>✓ Motto: “Nothing Too Trivial.”</span>
             </div>
           </div>
 
@@ -68,25 +86,73 @@ export function HomePage() {
               className="hero-product-img"
             />
             <div className="hero-product-caption">
-              <span>ISSUE #04 — THE MISSING TUESDAY</span>
-              <span>C5 KRAFT ENVELOPE</span>
+              <span>DEPT. OF NONSENSICAL THINGS</span>
+              <span>C5 ENVELOPE • EST. 1924</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4 — Inside the Envelope (READ · DISCOVER · PLAY · KEEP · RETURN) */}
-      <section className="section" id="inside">
+      {/* SECTION 2: WHAT'S THE IDEA? */}
+      <section className="section" style={{ background: 'var(--paper)' }}>
+        <div className="container split-grid">
+          <div>
+            <span className="tag">What’s The Idea?</span>
+            <h2 className="section-title" style={{ marginTop: 12, marginBottom: 16 }}>
+              A completely imaginary department. Very real mail.
+            </h2>
+            <p style={{ fontSize: 17, color: 'var(--ink-soft)', marginBottom: 14 }}>
+              The department may not exist, but the letters certainly do.
+            </p>
+            <p style={{ fontSize: 16.5, color: 'var(--ink-soft)', marginBottom: 14 }}>
+              We’ve created a fictional institution with its own Head, four eccentric employees and
+              a growing collection of peculiar departmental affairs. Every month, they put together
+              a new envelope and send it to you.
+            </p>
+            <p style={{ fontSize: 16.5, fontWeight: 600 }}>
+              You don’t need to understand the department’s entire history. You just need to open
+              the envelope.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background: 'var(--butter-bg)',
+              border: 'var(--border)',
+              boxShadow: 'var(--shadow)',
+              padding: 32,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              gap: 14,
+            }}
+          >
+            <DepartmentSeal size={116} />
+            <p className="mono" style={{ fontSize: 11.5, letterSpacing: '0.1em', fontWeight: 600 }}>
+              OFFICIAL DEPARTMENTAL STAMP
+            </p>
+            <p style={{ fontSize: 15, color: 'var(--ink-soft)', maxWidth: 340 }}>
+              Stamped on every letter, envelope, and reply card from The Department of Nonsensical
+              Things.
+            </p>
+            <span className="tag tag-forest">Motto: Nothing Too Trivial.</span>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: WHAT WILL YOU RECEIVE? */}
+      <section className="section" id="receive">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="tag">Inside Every Envelope</span>
+              <span className="tag">What Will You Receive?</span>
               <h2 className="section-title" style={{ marginTop: 10 }}>
-                Read · Discover · Play · Keep · Return
+                A little bit of this. A little bit of that.
               </h2>
               <p className="section-sub">
-                Every monthly drop packs five distinct physical experiences — designed to be opened
-                slowly, pinned to your desk, and occasionally mailed back.
+                Every monthly edition connects around a fresh subject — always packed with things to
+                read, discover, play with, keep, and send back.
               </p>
             </div>
           </div>
@@ -111,18 +177,120 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5 — Choose Your Subscription */}
+      {/* SECTION 4: THE PEOPLE BEHIND THE NONSENSE (Head + 4 Employees) */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <span className="tag tag-marigold">The People Behind The Nonsense</span>
+              <h2 className="section-title" style={{ marginTop: 10 }}>
+                The Head &amp; four eccentric employees
+              </h2>
+              <p className="section-sub">
+                Short biographies, distinct responsibilities, and just enough personality to make
+                every envelope feel like it came from somewhere real.
+              </p>
+            </div>
+            <Link to="/employees" className="btn">Meet Them All →</Link>
+          </div>
+
+          <div
+            className="emp-card"
+            style={{
+              background: 'var(--butter-bg)',
+              marginBottom: 16,
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 20,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, maxWidth: 640 }}>
+              <div className="emp-avatar" style={{ background: HEAD_OF_DEPT.color, flexShrink: 0 }}>
+                {HEAD_OF_DEPT.initials}
+              </div>
+              <div>
+                <span className="tag" style={{ marginBottom: 4 }}>{HEAD_OF_DEPT.role}</span>
+                <h3 style={{ fontSize: '1.3rem' }}>{HEAD_OF_DEPT.name}</h3>
+                <p style={{ fontSize: 14.5, color: 'var(--ink-soft)' }}>{HEAD_OF_DEPT.bio}</p>
+              </div>
+            </div>
+            <p className="emp-quote" style={{ borderTop: 'none', paddingTop: 0, maxWidth: 300 }}>
+              {HEAD_OF_DEPT.line}
+            </p>
+          </div>
+
+          <div className="grid-4">
+            {EMPLOYEES.map((emp) => (
+              <article key={emp.id} className="emp-card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div className="emp-avatar" style={{ background: emp.color }}>
+                    {emp.initials}
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.08rem' }}>{emp.name}</h3>
+                    <p className="mono" style={{ fontSize: 10.5, color: 'var(--muted)' }}>
+                      {emp.role}
+                    </p>
+                  </div>
+                </div>
+                <p style={{ fontSize: 14, color: 'var(--ink-soft)', flex: 1 }}>{emp.bio}</p>
+                <p className="emp-quote">{emp.line}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: SOMETHING TO LOOK FORWARD TO */}
+      <section className="section" style={{ background: 'var(--sage-bg)' }}>
+        <div className="container split-grid">
+          <div className="photo-frame">
+            <img
+              src="/images/zine-closeup.jpg"
+              alt="Tactile printed mini-zine, risograph postcard, puzzle sheet, and reply card in sunlight"
+            />
+            <div className="hero-product-caption">
+              <span>SOONISH • SOMETHING TO LOOK FORWARD TO</span>
+              <span>SAMPLE MOCKUP</span>
+            </div>
+          </div>
+
+          <div>
+            <span className="tag tag-forest">Something To Look Forward To</span>
+            <h2 className="section-title" style={{ marginTop: 12, marginBottom: 16 }}>
+              A little excitement in the post.
+            </h2>
+            <p style={{ fontSize: 17, color: 'var(--ink-soft)', marginBottom: 14 }}>
+              We spend much of our time looking at screens, receiving notifications and consuming
+              things instantly.
+            </p>
+            <p style={{ fontSize: 16.5, color: 'var(--ink-soft)', marginBottom: 14 }}>
+              We thought it might be nice to have something arrive the old-fashioned way. Something
+              you didn’t order from a shopping app. Something you didn’t already know everything
+              about.
+            </p>
+            <p style={{ fontSize: 16.5, fontWeight: 600 }}>
+              Just an envelope, a few interesting things and a little surprise waiting in your
+              mailbox.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: SUBSCRIPTION */}
       <section className="section" id="subscribe" style={{ background: 'var(--paper)' }}>
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="tag tag-forest">Choose A Plan</span>
+              <span className="tag tag-forest">Subscription</span>
               <h2 className="section-title" style={{ marginTop: 10 }}>
-                Get your January envelope
+                Become a Correspondent
               </h2>
               <p className="section-sub">
-                Simple, transparent pricing in INR. Pick your duration, choose how many envelopes
-                per month, and add to your mailbag.
+                Choose your duration in INR. Every plan includes the exact same monthly envelope
+                and free shipping across India.
               </p>
             </div>
           </div>
@@ -204,8 +372,36 @@ export function HomePage() {
               <ShoppingBag size={17} /> Add To Cart
             </button>
             <button type="button" className="btn btn-primary" onClick={handleInstantCheckout}>
-              Instant Checkout <ArrowRight size={17} />
+              BECOME A CORRESPONDENT <ArrowRight size={17} />
             </button>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 14,
+              marginTop: 22,
+              padding: 18,
+              border: 'var(--border)',
+              background: 'var(--cream)',
+              fontSize: 13.5,
+              color: 'var(--ink-soft)',
+            }}
+          >
+            <div>
+              <strong style={{ display: 'block', color: 'var(--ink)' }}>Shipping</strong>
+              Free domestic shipping across India. Dispatched between the 1st and 7th of each month.
+            </div>
+            <div>
+              <strong style={{ display: 'block', color: 'var(--ink)' }}>Renewal</strong>
+              Fixed-term plans (3, 6, 12 months) do not auto-surprise you. You’ll get a friendly
+              reminder before renewal.
+            </div>
+            <div>
+              <strong style={{ display: 'block', color: 'var(--ink)' }}>Cancellation</strong>
+              Pause or cancel any upcoming undispatched month by replying to your confirmation email.
+            </div>
           </div>
 
           <div
@@ -227,91 +423,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6 — A Closer Look */}
-      <section className="section">
-        <div className="container split-grid">
-          <div className="photo-frame">
-            <img
-              src="/images/zine-closeup.jpg"
-              alt="Close-up of mini-zine, risograph postcard, puzzle sheet, and reply card on a sunlit cream desk"
-            />
-            <div className="hero-product-caption">
-              <span>TACTILE PRINT — UNCOATED STOCK</span>
-              <span>SAMPLE MOCKUP</span>
-            </div>
-          </div>
-
-          <div>
-            <span className="tag">A Closer Look</span>
-            <h2 className="section-title" style={{ marginTop: 10, marginBottom: 18 }}>
-              Paper you’ll actually keep on your desk.
-            </h2>
-            <div className="closer-list">
-              {CLOSER_LOOK_ITEMS.map((item) => (
-                <div key={item.num} className="closer-item">
-                  <span className="closer-num">{item.num}</span>
-                  <div>
-                    <h3 style={{ fontSize: '1.08rem', marginBottom: 3 }}>{item.title}</h3>
-                    <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7 — Meet the Department (4 eccentric employees) */}
+      {/* PREVIOUS EDITIONS */}
       <section className="section">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="tag tag-marigold">Meet the Department</span>
+              <span className="tag">Sample Editions</span>
               <h2 className="section-title" style={{ marginTop: 10 }}>
-                Four eccentric people behind your mail
+                What past envelopes look like
               </h2>
               <p className="section-sub">
-                The mail club is the product. These four are the slightly chaotic reason every
-                envelope has a personality.
-              </p>
-            </div>
-            <Link to="/employees" className="btn">Full Roll Call →</Link>
-          </div>
-
-          <div className="grid-4">
-            {EMPLOYEES.map((emp) => (
-              <article key={emp.id} className="emp-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div className="emp-avatar" style={{ background: emp.color }}>
-                    {emp.initials}
-                  </div>
-                  <div>
-                    <h3 style={{ fontSize: '1.1rem' }}>{emp.name}</h3>
-                    <p className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
-                      {emp.role}
-                    </p>
-                  </div>
-                </div>
-                <p style={{ fontSize: 14, color: 'var(--ink-soft)', flex: 1 }}>{emp.bio}</p>
-                <p className="emp-quote">{emp.line}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8 — Previous Editions */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="tag">Previous Editions</span>
-              <h2 className="section-title" style={{ marginTop: 10 }}>
-                Collectible drops, month after month
-              </h2>
-              <p className="section-sub">
-                Every edition has its own theme, palette, and surprises. Clearly marked as sample
-                edition mockups until our first live run ships.
+                Clearly marked sample edition mockups until our first live print run ships.
               </p>
             </div>
             <Link to="/archives" className="btn">All Editions →</Link>
@@ -342,36 +464,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 9 — What Correspondents Say (Honest, no invented reviews) */}
-      <section className="section">
-        <div className="container">
-          <div className="reviews-empty-card">
-            <div style={{ maxWidth: 620 }}>
-              <span className="tag">What Correspondents Say</span>
-              <h2 className="section-title" style={{ marginTop: 10, marginBottom: 8 }}>
-                Our first wall of notes is waiting for you.
-              </h2>
-              <p style={{ color: 'var(--ink-soft)', fontSize: 15.5 }}>
-                We don’t invent fake testimonials, star ratings, or subscriber counts. Once the
-                January envelopes land in real mailboxes, verified correspondent notes and reply
-                card scans will appear right here.
-              </p>
-            </div>
-            <a href="#subscribe" className="btn btn-marigold">
-              <Mail size={17} /> Be One of the First
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 10 — Final Subscription CTA */}
+      {/* SECTION 7: FINAL INVITATION */}
       <section className="section" style={{ background: 'var(--forest)', color: '#fffdf8', borderBottom: 'none' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 680 }}>
-          <h2 className="section-title" style={{ color: '#fffdf8', marginBottom: 14 }}>
-            Give yourself something unusual to look forward to.
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+            <DepartmentSeal size={74} />
+          </div>
+          <h2 className="section-title" style={{ color: '#fffdf8', marginBottom: 16 }}>
+            The department would like to hear from you.
           </h2>
-          <p style={{ fontSize: 17, color: '#dce6df', marginBottom: 26 }}>
-            Monthly physical mail starting at {formatINR(499)}. Free shipping across India.
+          <p style={{ fontSize: 17, color: '#dce6df', marginBottom: 10 }}>
+            We can’t promise that everything we send will be important. In fact, we would be rather
+            disappointed if it were.
+          </p>
+          <p style={{ fontSize: 17, color: '#dce6df', marginBottom: 28 }}>
+            But we can promise that there will be something new to discover, something to read,
+            something to play with and something to look forward to.
           </p>
           <a href="#subscribe" className="btn btn-marigold">
             JOIN THE MAIL CLUB <ArrowRight size={17} />

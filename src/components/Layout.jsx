@@ -16,11 +16,11 @@ export function Layout() {
   }, [pathname]);
 
   const marqueeText =
-    'JANUARY CORRESPONDENCE IS NOW OPEN. SUBSCRIBE NOW.  •  FREE SHIPPING ACROSS INDIA  •  READ · DISCOVER · PLAY · KEEP · RETURN  •  ';
+    'SOONISH PRESENTS: THE DEPARTMENT OF NONSENSICAL THINGS  •  NOTHING TOO TRIVIAL  •  MONTHLY MAIL CLUB STARTING AT ₹499  •  ';
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* SECTION 1 — Announcement bar */}
+      {/* Announcement Marquee */}
       <div className="announcement-bar" role="region" aria-label="Announcement">
         <div className="marquee-track">
           <span>{marqueeText}</span>
@@ -30,14 +30,23 @@ export function Layout() {
         </div>
       </div>
 
-      {/* SECTION 2 — Header */}
+      {/* Header: SOONISH parent brand + clear mail club navigation */}
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="brand-link" aria-label="The Department of Nonsensical Things Home">
-            <DepartmentSeal size={38} />
+          <Link to="/" className="brand-link" aria-label="SOONISH — The Department of Nonsensical Things Home">
             <div>
-              <span className="brand-name">Dept. of Nonsensical Things</span>
-              <span className="brand-sub">Monthly Mail Club • India</span>
+              <span
+                style={{
+                  display: 'block',
+                  fontWeight: 700,
+                  fontSize: '1.2rem',
+                  letterSpacing: '0.14em',
+                  lineHeight: 1,
+                }}
+              >
+                SOONISH
+              </span>
+              <span className="brand-sub">The Dept. of Nonsensical Things</span>
             </div>
           </Link>
 
@@ -83,8 +92,8 @@ export function Layout() {
           <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
             <a href="/#subscribe" onClick={() => setMenuOpen(false)}>Subscribe</a>
             <Link to="/archives" onClick={() => setMenuOpen(false)}>Previous Editions</Link>
-            <Link to="/about" onClick={() => setMenuOpen(false)}>About the Department</Link>
-            <Link to="/employees" onClick={() => setMenuOpen(false)}>Meet the Employees</Link>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
+            <Link to="/employees" onClick={() => setMenuOpen(false)}>The People</Link>
             <Link to="/apply" className="btn btn-primary" onClick={() => setMenuOpen(false)}>
               Join the Mail Club
             </Link>
@@ -100,21 +109,26 @@ export function Layout() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-                <DepartmentSeal size={40} />
-                <div>
-                  <p style={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                    The Department of Nonsensical Things
-                  </p>
-                  <p className="mono" style={{ fontSize: 11, color: '#b7b2a6' }}>
-                    A monthly physical mail club from India
-                  </p>
-                </div>
-              </div>
-              <p style={{ fontSize: 14, color: '#d7d2c6', maxWidth: 380 }}>
-                Mini-zines, peculiar discoveries, paper puzzles, collectible postcards, and a
-                reply card — delivered once a month to your real-world mailbox.
+              <p
+                style={{
+                  fontWeight: 700,
+                  fontSize: '1.35rem',
+                  letterSpacing: '0.16em',
+                  marginBottom: 4,
+                }}
+              >
+                SOONISH
               </p>
+              <p className="mono" style={{ fontSize: 11, color: 'var(--marigold)', marginBottom: 14 }}>
+                Something to look forward to.
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <DepartmentSeal size={40} />
+                <p style={{ fontSize: 13.5, color: '#d7d2c6', maxWidth: 320 }}>
+                  First product: <strong>The Department of Nonsensical Things</strong> (Est. 1924).
+                  Motto: <em>“Nothing Too Trivial.”</em>
+                </p>
+              </div>
             </div>
 
             <div>
@@ -124,8 +138,8 @@ export function Layout() {
               <ul className="footer-links">
                 <li><a href="/#subscribe">Subscribe</a></li>
                 <li><Link to="/archives">Previous Editions</Link></li>
-                <li><Link to="/about">About the Department</Link></li>
-                <li><Link to="/employees">Meet the 4 Employees</Link></li>
+                <li><Link to="/about">About the Idea</Link></li>
+                <li><Link to="/employees">The People Behind It</Link></li>
               </ul>
             </div>
 
@@ -134,16 +148,16 @@ export function Layout() {
                 Mailroom
               </h3>
               <ul className="footer-links">
-                <li>Shipping: Across India (Free)</li>
+                <li>Shipping: Free across India</li>
                 <li>Dispatch: 1st–7th of every month</li>
-                <li>hello@nonsensicalthings.in</li>
+                <li>hello@soonish.in</li>
               </ul>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} The Department of Nonsensical Things</span>
-            <span>Something unusual to look forward to every month.</span>
+            <span>© {new Date().getFullYear()} SOONISH</span>
+            <span>The Department of Nonsensical Things • Nothing Too Trivial.</span>
           </div>
         </div>
       </footer>
