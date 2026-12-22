@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Check, FileText } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { PRICING_PLANS, formatINR, generateRegistrationNumber } from '../data/departmentData';
-import { DepartmentSeal } from '../components/DepartmentSeal';
+import { useCart } from '../context/CartContext';
 
 export function ApplyPage() {
   const [searchParams] = useSearchParams();
+  const { clearCart } = useCart();
   const initialPlanId = searchParams.get('plan') || 'quarterly';
   const validInitial = PRICING_PLANS.some((p) => p.id === initialPlanId)
     ? initialPlanId
@@ -18,11 +19,9 @@ export function ApplyPage() {
     phone: '',
     addressLine: '',
     city: '',
-    state: '',
     pinCode: '',
-    curiosityNote: '',
   });
-  const [submittedReg, setSubmittedReg] = useState(null);
+  const [confirmation, setConfirmation] = useState(null);
 
   const selectedPlan = PRICING_PLANS.find((p) => p.id === selectedPlanId) || PRICING_PLANS[1];
 
@@ -32,63 +31,51 @@ export function ApplyPage() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const regNo = generateRegistrationNumber();
-    setSubmittedReg({
-      regNo,
-      name: formData.fullName.trim(),
-      email: formData.email.trim(),
-      city: formData.city.trim(),
+    setConfirmation({
+      regNo: generateRegistrationNumber(),
+      name: formData.fullName,
+      city: formData.city,
       plan: selectedPlan,
     });
+    clearCart();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  if (submittedReg) {
+  if (confirmation) {
     return (
       <section className="section" style={{ borderBottom: 'none' }}>
-        <div className="container">
-          <div className="confirmation-card">
-            <DepartmentSeal size={74} className="brand-seal" />
-            <p className="mono" style={{ fontSize: 11.5, color: 'var(--burgundy)', marginTop: 16 }}>
-              APPLICATION DRAFT RECORDED — PAYMENT PENDING
-            </p>
-            <h1 className="section-title" style={{ marginTop: 8 }}>
-              Welcome, Unofficial Correspondent
+        <div className="container" style={{ maxWidth: 680 }}>
+          <div className="form-panel" style={{ textAlign: 'center' }}>
+            <span className="tag tag-marigold">Order Draft Saved</span>
+            <h1 className="section-title" style={{ marginTop: 12 }}>
+              You’re on the list, {confirmation.name}.
             </h1>
             <p style={{ color: 'var(--ink-soft)', marginTop: 10 }}>
-              Your provisional dossier has been created for{' '}
-              <strong>{submittedReg.name}</strong> ({submittedReg.city}). Please retain the
-              reference number below for all future correspondence.
+              Reference number for your <strong>{confirmation.plan.name}</strong> subscription to{' '}
+              <strong>{confirmation.city}</strong>:
             </p>
-
-            <div className="reg-number-display">{submittedReg.regNo}</div>
-
             <div
-              className="integration-notice"
-              style={{ textAlign: 'left', marginTop: 10, marginBottom: 24 }}
+              className="mono"
+              style={{
+                display: 'inline-block',
+                margin: '20px 0',
+                padding: '12px 22px',
+                border: 'var(--border)',
+                background: 'var(--butter-bg)',
+                fontSize: '1.25rem',
+                fontWeight: 700,
+              }}
             >
-              <strong style={{ display: 'block', marginBottom: 6 }}>
-                Payment Gateway Not Yet Connected
-              </strong>
-              This Vercel-ready frontend does not process real charges. No money has been
-              deducted for <strong>{submittedReg.plan.name}</strong> (
-              {formatINR(submittedReg.plan.price)}). To accept live INR payments, connect
-              Razorpay or Stripe to the submission handler in{' '}
-              <code>src/pages/ApplyPage.jsx</code> and persist applications to your backend.
+              {confirmation.regNo}
             </div>
-
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setSubmittedReg(null)}
-              >
-                Edit Application
-              </button>
-              <Link to="/archives" className="btn btn-primary">
-                Explore the Archives
-              </Link>
+            <div className="notice-box" style={{ textAlign: 'left', marginBottom: 22 }}>
+              <strong>Payment Gateway Not Connected:</strong> No money has been charged. Connect
+              Razorpay or Stripe to <code>src/pages/ApplyPage.jsx</code> to accept live INR
+              payments before launch.
             </div>
+            <Link to="/" className="btn btn-primary">
+              Back to Mail Club <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>
@@ -99,53 +86,27 @@ export function ApplyPage() {
     <section className="section" style={{ borderBottom: 'none' }}>
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow">Form 05 • Appointment Request</span>
-          <h1 className="section-title">Apply for Correspondence</h1>
-          <p className="section-lead">
-            This is a paid physical mail subscription dispatched monthly across India. Select
-            your appointment term below and provide your postal address.
-          </p>
+          <div>
+            <span className="tag tag-forest">Checkout</span>
+            <h1 className="section-title" style={{ marginTop: 10 }}>
+              Complete your subscription
+            </h1>
+            <p className="section-sub">
+              Free shipping across India. Demo checkout — no payment is charged in this build.
+            </p>
+          </div>
         </div>
 
-        <div className="apply-layout">
+        <div className="split-grid" style={{ alignItems: 'start' }}>
           <form className="form-panel" onSubmit={handleSubmit}>
-            <h2 style={{ fontSize: '1.35rem', marginBottom: 14 }}>1. Select Appointment Term</h2>
-            <div className="plan-selector">
-              {PRICING_PLANS.map((plan) => (
-                <button
-                  key={plan.id}
-                  type="button"
-                  onClick={() => setSelectedPlanId(plan.id)}
-                  className={`plan-option ${selectedPlanId === plan.id ? 'selected' : ''}`}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--burgundy)' }}>
-                      {plan.code}
-                    </span>
-                    {plan.savingsText && (
-                      <span className="mono" style={{ fontSize: 10.5, color: 'var(--forest)' }}>
-                        {plan.savingsText}
-                      </span>
-                    )}
-                  </div>
-                  <strong style={{ fontSize: 14.5 }}>{plan.durationLabel}</strong>
-                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem' }}>
-                    {formatINR(plan.price)}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <h2 style={{ fontSize: '1.35rem', marginBottom: 14 }}>2. Correspondent Details</h2>
             <div className="form-group">
               <label className="form-label" htmlFor="fullName">Full Name</label>
               <input
                 id="fullName"
                 name="fullName"
-                type="text"
                 required
                 className="form-input"
-                placeholder="e.g. Ananya Rao"
+                placeholder="Ananya Rao"
                 value={formData.fullName}
                 onChange={handleChange}
               />
@@ -153,7 +114,7 @@ export function ApplyPage() {
 
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="email">Email (for dispatch notice)</label>
+                <label className="form-label" htmlFor="email">Email</label>
                 <input
                   id="email"
                   name="email"
@@ -166,7 +127,7 @@ export function ApplyPage() {
                 />
               </div>
               <div className="form-group">
-                <label className="form-label" htmlFor="phone">Phone (for courier)</label>
+                <label className="form-label" htmlFor="phone">Phone</label>
                 <input
                   id="phone"
                   name="phone"
@@ -180,14 +141,13 @@ export function ApplyPage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="addressLine">Postal Street Address</label>
+              <label className="form-label" htmlFor="addressLine">Delivery Address</label>
               <input
                 id="addressLine"
                 name="addressLine"
-                type="text"
                 required
                 className="form-input"
-                placeholder="House/Flat No., Building, Street, Locality"
+                placeholder="House/Flat No., Street, Locality"
                 value={formData.addressLine}
                 onChange={handleChange}
               />
@@ -199,7 +159,6 @@ export function ApplyPage() {
                 <input
                   id="city"
                   name="city"
-                  type="text"
                   required
                   className="form-input"
                   placeholder="Bengaluru"
@@ -212,10 +171,8 @@ export function ApplyPage() {
                 <input
                   id="pinCode"
                   name="pinCode"
-                  type="text"
                   required
                   pattern="[0-9]{6}"
-                  title="Enter a valid 6-digit Indian PIN code"
                   className="form-input"
                   placeholder="560001"
                   value={formData.pinCode}
@@ -224,65 +181,54 @@ export function ApplyPage() {
               </div>
             </div>
 
-            <div className="form-group">
-              <label className="form-label" htmlFor="curiosityNote">
-                Optional: One minor anomaly you have noticed recently
-              </label>
-              <textarea
-                id="curiosityNote"
-                name="curiosityNote"
-                rows={3}
-                className="form-textarea"
-                placeholder="Optional. Our clerks read these over afternoon tea."
-                value={formData.curiosityNote}
-                onChange={handleChange}
-              />
-            </div>
-
             <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-              <FileText size={16} /> Submit Application &amp; Generate Reference No.
+              Place Subscription Order (Demo) <ArrowRight size={16} />
             </button>
 
-            <div className="integration-notice">
-              <strong>Integration Point:</strong> Payment processing is intentionally stubbed in
-              this build. No payment will be charged upon clicking submit. Connect Razorpay or
-              Stripe before accepting live subscriptions.
+            <div className="notice-box" style={{ marginTop: 14 }}>
+              <strong>Checkout Integration Point:</strong> Connect Razorpay or Stripe here to
+              collect real payments.
             </div>
           </form>
 
-          <aside className="form-panel" style={{ position: 'sticky', top: 108 }}>
-            <span className="mono doc-card-code">{selectedPlan.code}</span>
-            <h2 style={{ fontSize: '1.5rem', marginTop: 4 }}>{selectedPlan.name}</h2>
-            <p className="pricing-amount" style={{ marginTop: 12 }}>
+          <aside className="form-panel" style={{ background: 'var(--butter-bg)' }}>
+            <span className="tag">{selectedPlan.code}</span>
+            <h2 style={{ fontSize: '1.6rem', marginTop: 10 }}>
+              Monthly Mail Club — {selectedPlan.name}
+            </h2>
+            <p style={{ fontSize: '2.2rem', fontWeight: 700, margin: '8px 0 4px' }}>
               {formatINR(selectedPlan.price)}
             </p>
-            <p className="pricing-note mono" style={{ marginBottom: 16 }}>
-              {selectedPlan.billingNote} • Inclusive of domestic shipping
+            <p className="mono" style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 16 }}>
+              {formatINR(selectedPlan.effectiveMonthly)}/month • Free Indian shipping
             </p>
 
-            <ul className="pricing-list">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
+              {PRICING_PLANS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setSelectedPlanId(p.id)}
+                  className="btn"
+                  style={{
+                    justifyContent: 'space-between',
+                    background: p.id === selectedPlanId ? 'var(--ink)' : 'var(--paper)',
+                    color: p.id === selectedPlanId ? '#fffdf8' : 'var(--ink)',
+                  }}
+                >
+                  <span>{p.name}</span>
+                  <span>{formatINR(p.price)}</span>
+                </button>
+              ))}
+            </div>
+
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
               {selectedPlan.included.map((item) => (
-                <li key={item}>
-                  <Check size={14} color="var(--forest)" style={{ marginTop: 3, flexShrink: 0 }} />
-                  <span>{item}</span>
+                <li key={item} style={{ display: 'flex', gap: 8, fontSize: 14 }}>
+                  <Check size={16} color="var(--forest)" /> {item}
                 </li>
               ))}
             </ul>
-
-            <div
-              style={{
-                marginTop: 22,
-                paddingTop: 16,
-                borderTop: '1px solid var(--paper-muted)',
-                fontSize: 13,
-                color: 'var(--muted)',
-              }}
-            >
-              <p>
-                <strong>Dispatch Schedule:</strong> Envelopes are posted between the 1st and 7th
-                of every month via India Post / domestic courier.
-              </p>
-            </div>
           </aside>
         </div>
       </div>

@@ -1,20 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, User } from 'lucide-react';
 import { DepartmentSeal } from './DepartmentSeal';
-import { DEPARTMENT_NOTICES } from '../data/departmentData';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Entrance', refNo: '00' },
-  { to: '/about', label: 'About', refNo: '01' },
-  { to: '/correspondence', label: 'Correspondence', refNo: '02' },
-  { to: '/employees', label: 'Employees', refNo: '03' },
-  { to: '/archives', label: 'Archives', refNo: '04' },
-];
+import { CartDrawer } from './CartDrawer';
+import { useCart } from '../context/CartContext';
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [noticeIndex, setNoticeIndex] = useState(0);
+  const { totalCount, setIsOpen } = useCart();
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -22,140 +15,140 @@ export function Layout() {
     setMenuOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setNoticeIndex((prev) => (prev + 1) % DEPARTMENT_NOTICES.length);
-    }, 9000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const currentNotice = DEPARTMENT_NOTICES[noticeIndex];
+  const marqueeText =
+    'JANUARY CORRESPONDENCE IS NOW OPEN. SUBSCRIBE NOW.  •  FREE SHIPPING ACROSS INDIA  •  READ · DISCOVER · PLAY · KEEP · RETURN  •  ';
 
   return (
-    <div className="site-shell">
-      <div className="notice-bar" role="status" aria-live="polite">
-        <div className="container notice-bar-inner">
-          <span className="mono notice-ref">{currentNotice.ref}</span>
-          <p className="notice-text">{currentNotice.text}</p>
-          <button
-            type="button"
-            className="notice-next mono"
-            onClick={() => setNoticeIndex((prev) => (prev + 1) % DEPARTMENT_NOTICES.length)}
-            aria-label="Read next departmental notice"
-          >
-            Next Notice →
-          </button>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {/* SECTION 1 — Announcement bar */}
+      <div className="announcement-bar" role="region" aria-label="Announcement">
+        <div className="marquee-track">
+          <span>{marqueeText}</span>
+          <span>{marqueeText}</span>
+          <span>{marqueeText}</span>
+          <span>{marqueeText}</span>
         </div>
       </div>
 
-      <header className="masthead">
-        <div className="container masthead-inner">
-          <Link to="/" className="brand-mark" aria-label="The Department of Nonsensical Things Home">
-            <DepartmentSeal size={48} className="brand-seal" />
-            <div className="brand-text">
-              <span className="brand-overline mono">File Ref. IND / DNT / 1998</span>
-              <span className="brand-title">The Department of Nonsensical Things</span>
+      {/* SECTION 2 — Header */}
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link to="/" className="brand-link" aria-label="The Department of Nonsensical Things Home">
+            <DepartmentSeal size={38} />
+            <div>
+              <span className="brand-name">Dept. of Nonsensical Things</span>
+              <span className="brand-sub">Monthly Mail Club • India</span>
             </div>
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-              >
-                <span className="nav-ref mono">{item.refNo}</span>
-                {item.label}
-              </NavLink>
-            ))}
-            <Link to="/apply" className="btn btn-primary btn-sm">
-              Apply for Correspondence
-            </Link>
+            <a href="/#subscribe" className="nav-item">Subscribe</a>
+            <NavLink to="/archives" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+              Previous Editions
+            </NavLink>
+            <NavLink to="/about" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+              About
+            </NavLink>
           </nav>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setIsOpen(true)}
+              aria-label={`Open cart (${totalCount} items)`}
+            >
+              <ShoppingBag size={18} />
+              {totalCount > 0 && <span className="cart-badge">{totalCount}</span>}
+            </button>
+            <Link
+              to="/apply"
+              className="icon-btn accent-green"
+              aria-label="Account and Checkout"
+            >
+              <User size={18} />
+            </Link>
+            <button
+              type="button"
+              className="icon-btn accent-yellow mobile-only"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            <div className="container mobile-nav-inner">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-                >
-                  <span className="mono nav-ref">{item.refNo}</span>
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
-              <Link to="/apply" className="btn btn-primary mobile-nav-cta">
-                Apply for Correspondence
-              </Link>
-            </div>
+          <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
+            <a href="/#subscribe" onClick={() => setMenuOpen(false)}>Subscribe</a>
+            <Link to="/archives" onClick={() => setMenuOpen(false)}>Previous Editions</Link>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>About the Department</Link>
+            <Link to="/employees" onClick={() => setMenuOpen(false)}>Meet the Employees</Link>
+            <Link to="/apply" className="btn btn-primary" onClick={() => setMenuOpen(false)}>
+              Join the Mail Club
+            </Link>
           </nav>
         )}
       </header>
 
-      <main id="main-content" className="main-content">
+      <main style={{ flex: 1 }}>
         <Outlet />
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <div className="footer-seal-row">
-              <DepartmentSeal size={42} className="footer-seal" />
-              <div>
-                <p className="footer-title">The Department of Nonsensical Things</p>
-                <p className="mono footer-meta">Ministry of Unresolved Matters • Est. Uncertain</p>
+        <div className="container">
+          <div className="footer-grid">
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+                <DepartmentSeal size={40} />
+                <div>
+                  <p style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+                    The Department of Nonsensical Things
+                  </p>
+                  <p className="mono" style={{ fontSize: 11, color: '#b7b2a6' }}>
+                    A monthly physical mail club from India
+                  </p>
+                </div>
               </div>
+              <p style={{ fontSize: 14, color: '#d7d2c6', maxWidth: 380 }}>
+                Mini-zines, peculiar discoveries, paper puzzles, collectible postcards, and a
+                reply card — delivered once a month to your real-world mailbox.
+              </p>
             </div>
-            <p className="footer-copy">
-              Operating quietly by post across India. Correspondence is prepared monthly and dispatched
-              only when our clerks agree on the date.
-            </p>
+
+            <div>
+              <h3 className="mono" style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#b7b2a6' }}>
+                Explore
+              </h3>
+              <ul className="footer-links">
+                <li><a href="/#subscribe">Subscribe</a></li>
+                <li><Link to="/archives">Previous Editions</Link></li>
+                <li><Link to="/about">About the Department</Link></li>
+                <li><Link to="/employees">Meet the 4 Employees</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="mono" style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#b7b2a6' }}>
+                Mailroom
+              </h3>
+              <ul className="footer-links">
+                <li>Shipping: Across India (Free)</li>
+                <li>Dispatch: 1st–7th of every month</li>
+                <li>hello@nonsensicalthings.in</li>
+              </ul>
+            </div>
           </div>
 
-          <div className="footer-col">
-            <h3 className="mono footer-heading">Directory</h3>
-            <ul className="footer-links">
-              <li><Link to="/about">About the Department</Link></li>
-              <li><Link to="/correspondence">Monthly Correspondence</Link></li>
-              <li><Link to="/employees">The Employees</Link></li>
-              <li><Link to="/archives">Departmental Archives</Link></li>
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h3 className="mono footer-heading">Registry</h3>
-            <ul className="footer-links">
-              <li><Link to="/apply">Apply for Correspondence</Link></li>
-              <li className="footer-static">Dispatch Schedule: 1st–7th monthly</li>
-              <li className="footer-static">Shipping: Across India (INR)</li>
-              <li className="footer-static">Inquiries: registry@nonsensicalthings.in</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <div className="container footer-bottom-inner mono">
+          <div className="footer-bottom">
             <span>© {new Date().getFullYear()} The Department of Nonsensical Things</span>
-            <span>All statements mildly exaggerated in the public interest.</span>
+            <span>Something unusual to look forward to every month.</span>
           </div>
         </div>
       </footer>
+
+      <CartDrawer />
     </div>
   );
 }

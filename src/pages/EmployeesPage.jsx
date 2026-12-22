@@ -5,36 +5,34 @@ export function EmployeesPage() {
     <section className="section" style={{ borderBottom: 'none' }}>
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow">Dossier 03 • Personnel Roll</span>
-          <h1 className="section-title">The Employees</h1>
-          <p className="section-lead">
-            The department maintains a modest staff of five. None of them have updated their
-            designations since 2004, and all of them take paperweight placement seriously.
-          </p>
+          <div>
+            <span className="tag tag-marigold">The Team</span>
+            <h1 className="section-title" style={{ marginTop: 10 }}>
+              Meet the 4 employees
+            </h1>
+            <p className="section-sub">
+              Every monthly envelope carries one small contribution from each of these four
+              desk-bound characters.
+            </p>
+          </div>
         </div>
 
         <div className="grid-2">
           {EMPLOYEES.map((emp) => (
-            <article key={emp.id} className="employee-card">
-              <div className="employee-top">
-                <div className="employee-monogram">{emp.initials}</div>
+            <article key={emp.id} className="emp-card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div className="emp-avatar" style={{ background: emp.color }}>
+                  {emp.initials}
+                </div>
                 <div>
-                  <h2 className="employee-name">{emp.name}</h2>
-                  <p className="employee-role mono">{emp.role}</p>
+                  <h2 style={{ fontSize: '1.35rem' }}>{emp.name}</h2>
+                  <p className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
+                    {emp.role}
+                  </p>
                 </div>
               </div>
-
-              <div className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-                {emp.division} • {emp.room}
-              </div>
-
-              <p style={{ fontSize: 14.5, color: 'var(--ink-soft)' }}>
-                <strong>Temperament:</strong> {emp.temperament}
-              </p>
-              <p style={{ fontSize: 14.5, color: 'var(--ink-soft)' }}>
-                <strong>Responsibility:</strong> {emp.responsibility}
-              </p>
-              <p className="employee-quote">“{emp.statement}”</p>
+              <p style={{ fontSize: 15, color: 'var(--ink-soft)' }}>{emp.bio}</p>
+              <p className="emp-quote">{emp.line}</p>
             </article>
           ))}
         </div>

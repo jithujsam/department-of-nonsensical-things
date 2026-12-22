@@ -1,78 +1,43 @@
-import { useState } from 'react';
-import { ARCHIVE_RECORDS } from '../data/departmentData';
-
-const CATEGORIES = ['All', 'Dispatch', 'Notice', 'Communication', 'Record'];
+import { PREVIOUS_EDITIONS } from '../data/departmentData';
 
 export function ArchivesPage() {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [openAnnotations, setOpenAnnotations] = useState({});
-
-  const filtered =
-    activeCategory === 'All'
-      ? ARCHIVE_RECORDS
-      : ARCHIVE_RECORDS.filter((r) => r.category === activeCategory);
-
-  function toggleAnnotation(id) {
-    setOpenAnnotations((prev) => ({ ...prev, [id]: !prev[id] }));
-  }
-
   return (
     <section className="section" style={{ borderBottom: 'none' }}>
       <div className="container">
         <div className="section-header">
-          <span className="eyebrow">Dossier 04 • Historical Index</span>
-          <h1 className="section-title">Departmental Archives</h1>
-          <p className="section-lead">
-            Selected records, previous dispatches, and internal circulars released for public
-            curiosity. Upcoming editions remain sealed in Cabinet B.
-          </p>
+          <div>
+            <span className="tag">Previous Editions</span>
+            <h1 className="section-title" style={{ marginTop: 10 }}>
+              Past &amp; upcoming drops
+            </h1>
+            <p className="section-sub">
+              Each month ships with a new theme, color palette, and paper lineup. Displayed below
+              are clearly marked sample edition mockups.
+            </p>
+          </div>
         </div>
 
-        <div className="filter-bar" role="group" aria-label="Filter archive records">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              className={`filter-btn ${activeCategory === category ? 'active' : ''}`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid-2">
-          {filtered.map((record) => {
-            const isOpen = !!openAnnotations[record.id];
-            return (
-              <article key={record.id} className="doc-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                  <span className="mono doc-card-code">
-                    {record.issue} • {record.date}
-                  </span>
-                  <span className="stamp">{record.status}</span>
-                </div>
-                <h2 className="doc-card-title">{record.title}</h2>
-                <p className="doc-card-text">{record.excerpt}</p>
-
-                <button
-                  type="button"
-                  className="text-btn"
-                  onClick={() => toggleAnnotation(record.id)}
-                  aria-expanded={isOpen}
-                  style={{ alignSelf: 'flex-start' }}
+        <div className="grid-3">
+          {PREVIOUS_EDITIONS.map((ed) => (
+            <article key={ed.id} className={`edition-card ${ed.tint}`}>
+              <div className="edition-img-wrap">
+                <span
+                  className={`tag ${ed.isCurrent ? 'tag-marigold' : ''}`}
+                  style={{ position: 'absolute', top: 12, left: 12, zIndex: 2 }}
                 >
-                  {isOpen ? 'Hide marginal note' : 'Reveal clerk’s marginal note'}
-                </button>
-
-                {isOpen && <div className="annotation-box">{record.annotation}</div>}
-
-                <div className="doc-card-footer mono">
-                  {record.id} • {record.division}
-                </div>
-              </article>
-            );
-          })}
+                  {ed.tag}
+                </span>
+                <img src={ed.image} alt={`${ed.month} — ${ed.title}`} />
+              </div>
+              <div className="edition-body">
+                <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+                  {ed.month}
+                </span>
+                <h2 style={{ fontSize: '1.35rem' }}>{ed.title}</h2>
+                <p style={{ fontSize: 14.5, color: 'var(--ink-soft)' }}>{ed.desc}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

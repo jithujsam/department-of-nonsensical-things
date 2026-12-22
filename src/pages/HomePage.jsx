@@ -1,272 +1,381 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Check, ShoppingBag, Mail } from 'lucide-react';
 import {
-  DIVISIONS,
-  EMPLOYEES,
-  ENVELOPE_CONTENTS,
   PRICING_PLANS,
-  ARCHIVE_RECORDS,
+  ENVELOPE_CATEGORIES,
+  CLOSER_LOOK_ITEMS,
+  EMPLOYEES,
+  PREVIOUS_EDITIONS,
   formatINR,
 } from '../data/departmentData';
+import { useCart } from '../context/CartContext';
 
 export function HomePage() {
-  const featuredDispatch = ARCHIVE_RECORDS[0];
+  const [selectedPlanId, setSelectedPlanId] = useState('quarterly');
+  const [quantity, setQuantity] = useState(1);
+  const { addItem } = useCart();
+  const navigate = useNavigate();
+
+  const selectedPlan = PRICING_PLANS.find((p) => p.id === selectedPlanId) || PRICING_PLANS[1];
+  const totalPrice = selectedPlan.price * quantity;
+
+  function handleAddToCart() {
+    addItem(selectedPlan.id, quantity);
+  }
+
+  function handleInstantCheckout() {
+    addItem(selectedPlan.id, quantity);
+    navigate(`/apply?plan=${selectedPlan.id}`);
+  }
 
   return (
     <>
-      {/* 1. Entrance / Hero */}
-      <section className="hero">
+      {/* SECTION 3 — Product Hero */}
+      <section className="hero-section">
         <div className="container hero-grid">
           <div>
-            <span className="eyebrow">Official Notification • Form 01</span>
-            <h1 className="hero-title">The Department of Nonsensical Things</h1>
-            <p className="hero-subtitle">
-              An institution of questionable necessity, operating with questionable authority.
-            </p>
+            <span className="tag tag-marigold">January 2027 Drop Open</span>
+            <h1 className="hero-title">Something unusual is coming in the mail.</h1>
             <p className="hero-copy">
-              We have been informed that you exist. Following an internal review, we have decided
-              to establish monthly physical correspondence. Each envelope contains letters, quiet
-              investigations, paper puzzles, and artefacts from our forgotten offices.
+              A monthly envelope of peculiar discoveries, interesting reads, little puzzles and
+              things worth keeping — sent to your real-world mailbox across India.
             </p>
-            <div className="hero-actions">
-              <Link to="/apply" className="btn btn-primary">
-                Apply for Correspondence <ArrowRight size={16} />
-              </Link>
-              <Link to="/about" className="btn btn-secondary">
-                Investigate the Department
-              </Link>
+            <div className="hero-price-row">
+              <span className="hero-price">{formatINR(499)}</span>
+              <span className="hero-price-note">/ month • Free shipping in India</span>
             </div>
-            <div className="hero-meta-strip mono">
-              <span>Dispatched Monthly Across India</span>
-              <span>Physical Mail • Zero Screens Required</span>
-              <span>From {formatINR(PRICING_PLANS[0].price)}/mo</span>
+            <div className="hero-cta-row">
+              <a href="#subscribe" className="btn btn-primary">
+                JOIN THE MAIL CLUB <ArrowRight size={17} />
+              </a>
+              <a href="#inside" className="btn">
+                See What’s Inside
+              </a>
+            </div>
+            <div className="hero-perks">
+              <span>✓ 5 categories every month</span>
+              <span>✓ Zero screens required</span>
+              <span>✓ Cancel or gift anytime</span>
             </div>
           </div>
 
-          <div className="hero-media-frame">
+          <div className="hero-product-card">
+            <span className="tag tag-terracotta hero-product-badge">Sample Edition Mockup</span>
             <img
-              src="/images/envelope-flatlay.jpg"
-              alt="Monthly correspondence kit containing a sealed cream envelope, typed letter, reply card, and four folded departmental folios"
+              src="/images/envelope-burst.jpg"
+              alt="Open cream mail club envelope overflowing with mini-zines, risograph postcards, film photos, and a puzzle card"
+              className="hero-product-img"
             />
-            <div className="media-caption mono">
-              <span>Fig. 01 — Standard Monthly Dispatch</span>
-              <span>120gsm Cotton Paper</span>
+            <div className="hero-product-caption">
+              <span>ISSUE #04 — THE MISSING TUESDAY</span>
+              <span>C5 KRAFT ENVELOPE</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Peculiar Notice from the Head */}
-      <section className="section-tight">
+      {/* SECTION 4 — Inside the Envelope (READ · DISCOVER · PLAY · KEEP · RETURN) */}
+      <section className="section" id="inside">
         <div className="container">
-          <div className="memo-card">
-            <div className="memo-header mono">
-              <span>Memorandum from the Office of the Head</span>
-              <span>Ref: DNT/HQ/2026/019 • Unclassified</span>
+          <div className="section-header">
+            <div>
+              <span className="tag">Inside Every Envelope</span>
+              <h2 className="section-title" style={{ marginTop: 10 }}>
+                Read · Discover · Play · Keep · Return
+              </h2>
+              <p className="section-sub">
+                Every monthly drop packs five distinct physical experiences — designed to be opened
+                slowly, pinned to your desk, and occasionally mailed back.
+              </p>
             </div>
-            <p className="memo-body">
-              “Most modern correspondence arrives instantly, demands an answer immediately, and is
-              forgotten by lunch. Our department has spent twenty-eight years politely ignoring this
-              arrangement. Once a month, we place four peculiar documents, a short letter, and a
-              reply card into a sealed envelope and entrust it to the postal service. Your name has
-              been floated for inclusion.”
-            </p>
-            <p className="memo-signature mono">
-              — A. K. Subramanian, Acting Head of Department (Since 1998)
-            </p>
+          </div>
+
+          <div className="category-grid">
+            {ENVELOPE_CATEGORIES.map((cat) => (
+              <article key={cat.key} className={`category-card ${cat.tint}`}>
+                <img src={cat.image} alt={cat.title} className="category-img" />
+                <div className="category-body">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="category-label">{cat.label}</span>
+                    <span className="mono" style={{ fontSize: 10, color: 'var(--muted)' }}>
+                      {cat.itemTag}
+                    </span>
+                  </div>
+                  <h3 className="category-title">{cat.title}</h3>
+                  <p className="category-desc">{cat.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Visual Preview & Anatomy of the Envelope */}
+      {/* SECTION 5 — Choose Your Subscription */}
+      <section className="section" id="subscribe" style={{ background: 'var(--paper)' }}>
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <span className="tag tag-forest">Choose A Plan</span>
+              <h2 className="section-title" style={{ marginTop: 10 }}>
+                Get your January envelope
+              </h2>
+              <p className="section-sub">
+                Simple, transparent pricing in INR. Pick your duration, choose how many envelopes
+                per month, and add to your mailbag.
+              </p>
+            </div>
+          </div>
+
+          <div className="plan-grid">
+            {PRICING_PLANS.map((plan) => {
+              const isSelected = selectedPlanId === plan.id;
+              return (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => setSelectedPlanId(plan.id)}
+                  className={`plan-card ${isSelected ? 'selected' : ''}`}
+                  aria-pressed={isSelected}
+                >
+                  <div className="plan-card-top">
+                    <div className="plan-duration-row">
+                      <span className="mono" style={{ fontSize: 12, fontWeight: 600 }}>
+                        {plan.code}
+                      </span>
+                      {plan.badge && (
+                        <span
+                          className={`tag ${
+                            plan.badge === 'BEST VALUE' ? 'tag-terracotta' : 'tag-marigold'
+                          }`}
+                        >
+                          {plan.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="plan-price">{formatINR(plan.price)}</p>
+                    <p className="plan-monthly">{formatINR(plan.effectiveMonthly)} / month</p>
+                    <p className="plan-summary">{plan.summary}</p>
+                  </div>
+                  <div
+                    className={`plan-savings-bar ${
+                      plan.badge === 'BEST VALUE'
+                        ? 'best'
+                        : plan.savings > 0
+                        ? 'has-savings'
+                        : ''
+                    }`}
+                  >
+                    {plan.savings > 0 ? `Save ${formatINR(plan.savings)}` : 'Save ₹0 — Flexible'}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="qty-bar">
+            <span style={{ fontWeight: 600 }}>Envelopes / month</span>
+            <div className="qty-controls">
+              <button
+                type="button"
+                className="qty-btn"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                aria-label="Decrease envelopes per month"
+              >
+                −
+              </button>
+              <span className="mono" style={{ fontSize: 17, fontWeight: 700, minWidth: 24, textAlign: 'center' }}>
+                {quantity}
+              </span>
+              <button
+                type="button"
+                className="qty-btn"
+                onClick={() => setQuantity((q) => q + 1)}
+                aria-label="Increase envelopes per month"
+              >
+                +
+              </button>
+            </div>
+            <strong style={{ fontSize: '1.35rem' }}>{formatINR(totalPrice)}</strong>
+          </div>
+
+          <div className="cta-dual-row">
+            <button type="button" className="btn btn-marigold" onClick={handleAddToCart}>
+              <ShoppingBag size={17} /> Add To Cart
+            </button>
+            <button type="button" className="btn btn-primary" onClick={handleInstantCheckout}>
+              Instant Checkout <ArrowRight size={17} />
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px 24px',
+              marginTop: 16,
+              fontSize: 13.5,
+              color: 'var(--ink-soft)',
+            }}
+          >
+            {selectedPlan.included.map((item) => (
+              <span key={item} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Check size={15} color="var(--forest)" /> {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — A Closer Look */}
+      <section className="section">
+        <div className="container split-grid">
+          <div className="photo-frame">
+            <img
+              src="/images/zine-closeup.jpg"
+              alt="Close-up of mini-zine, risograph postcard, puzzle sheet, and reply card on a sunlit cream desk"
+            />
+            <div className="hero-product-caption">
+              <span>TACTILE PRINT — UNCOATED STOCK</span>
+              <span>SAMPLE MOCKUP</span>
+            </div>
+          </div>
+
+          <div>
+            <span className="tag">A Closer Look</span>
+            <h2 className="section-title" style={{ marginTop: 10, marginBottom: 18 }}>
+              Paper you’ll actually keep on your desk.
+            </h2>
+            <div className="closer-list">
+              {CLOSER_LOOK_ITEMS.map((item) => (
+                <div key={item.num} className="closer-item">
+                  <span className="closer-num">{item.num}</span>
+                  <div>
+                    <h3 style={{ fontSize: '1.08rem', marginBottom: 3 }}>{item.title}</h3>
+                    <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7 — Meet the Department (4 eccentric employees) */}
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">The Monthly Dispatch</span>
-            <h2 className="section-title">What arrives in your letterbox</h2>
-            <p className="section-lead">
-              Every envelope follows a disciplined four-part structure — designed to be read slowly
-              over tea, kept in a drawer, and occasionally answered by post.
-            </p>
+            <div>
+              <span className="tag tag-marigold">Meet the Department</span>
+              <h2 className="section-title" style={{ marginTop: 10 }}>
+                Four eccentric people behind your mail
+              </h2>
+              <p className="section-sub">
+                The mail club is the product. These four are the slightly chaotic reason every
+                envelope has a personality.
+              </p>
+            </div>
+            <Link to="/employees" className="btn">Full Roll Call →</Link>
           </div>
 
           <div className="grid-4">
-            {ENVELOPE_CONTENTS.map((item) => (
-              <article key={item.code} className="doc-card">
-                <span className="doc-card-code mono">Enclosure {item.code}</span>
-                <h3 className="doc-card-title">{item.title}</h3>
-                <p className="doc-card-text">{item.description}</p>
-                <div className="doc-card-footer mono">{item.detail}</div>
-              </article>
-            ))}
-          </div>
-
-          <div style={{ marginTop: 28 }}>
-            <Link to="/correspondence" className="text-btn">
-              Inspect the full correspondence dossier →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The Four Departmental Divisions */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Internal Architecture</span>
-            <h2 className="section-title">Four divisions, one central theme</h2>
-            <p className="section-lead">
-              Each month, all four divisions submit a single document responding to whatever
-              unusual predicament has occupied the department that week.
-            </p>
-          </div>
-
-          <div className="grid-2">
-            {DIVISIONS.map((div) => (
-              <article key={div.code} className="doc-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="doc-card-code mono">{div.code}</span>
-                  <span className="stamp stamp-forest">{div.artifactType}</span>
+            {EMPLOYEES.map((emp) => (
+              <article key={emp.id} className="emp-card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div className="emp-avatar" style={{ background: emp.color }}>
+                    {emp.initials}
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.1rem' }}>{emp.name}</h3>
+                    <p className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+                      {emp.role}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="doc-card-title">{div.name}</h3>
-                <p className="doc-card-text">{div.purpose}</p>
-                <div className="doc-card-footer mono">Overseen by {div.lead}</div>
+                <p style={{ fontSize: 14, color: 'var(--ink-soft)', flex: 1 }}>{emp.bio}</p>
+                <p className="emp-quote">{emp.line}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Previous Dispatch Preview */}
-      <section className="section">
-        <div className="container split-feature">
-          <div className="split-image-box">
-            <img
-              src="/images/archive-desk.jpg"
-              alt="Quiet mid-century Indian government archive room with green filing cabinets and mechanical typewriter"
-            />
-            <div className="media-caption mono">
-              <span>Registry Annex, Ground Floor</span>
-              <span>Photography: Archival Survey</span>
-            </div>
-          </div>
-
-          <div>
-            <span className="eyebrow">From the Archives</span>
-            <h2 className="section-title">{featuredDispatch.title}</h2>
-            <p className="mono" style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 16 }}>
-              {featuredDispatch.issue} • {featuredDispatch.date} • {featuredDispatch.status}
-            </p>
-            <p className="section-lead" style={{ marginBottom: 20 }}>
-              {featuredDispatch.excerpt}
-            </p>
-            <div className="annotation-box" style={{ marginBottom: 24 }}>
-              {featuredDispatch.annotation}
-            </div>
-            <Link to="/archives" className="btn btn-secondary">
-              Browse Departmental Archives
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Employees Snapshot */}
+      {/* SECTION 8 — Previous Editions */}
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Personnel Directory</span>
-            <h2 className="section-title">The clerks keeping the lights on</h2>
-            <p className="section-lead">
-              Five individuals who have remained at their desks long after everyone else assumed
-              the department had been dissolved.
-            </p>
+            <div>
+              <span className="tag">Previous Editions</span>
+              <h2 className="section-title" style={{ marginTop: 10 }}>
+                Collectible drops, month after month
+              </h2>
+              <p className="section-sub">
+                Every edition has its own theme, palette, and surprises. Clearly marked as sample
+                edition mockups until our first live run ships.
+              </p>
+            </div>
+            <Link to="/archives" className="btn">All Editions →</Link>
           </div>
 
           <div className="grid-3">
-            {EMPLOYEES.slice(0, 3).map((emp) => (
-              <article key={emp.id} className="employee-card">
-                <div className="employee-top">
-                  <div className="employee-monogram">{emp.initials}</div>
-                  <div>
-                    <h3 className="employee-name">{emp.name}</h3>
-                    <p className="employee-role mono">{emp.room}</p>
-                  </div>
+            {PREVIOUS_EDITIONS.map((ed) => (
+              <article key={ed.id} className={`edition-card ${ed.tint}`}>
+                <div className="edition-img-wrap">
+                  <span
+                    className={`tag ${ed.isCurrent ? 'tag-marigold' : ''}`}
+                    style={{ position: 'absolute', top: 12, left: 12, zIndex: 2 }}
+                  >
+                    {ed.tag}
+                  </span>
+                  <img src={ed.image} alt={`${ed.month} — ${ed.title}`} />
                 </div>
-                <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>{emp.role}</p>
-                <p className="employee-quote">“{emp.statement}”</p>
+                <div className="edition-body">
+                  <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+                    {ed.month}
+                  </span>
+                  <h3 style={{ fontSize: '1.28rem' }}>{ed.title}</h3>
+                  <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>{ed.desc}</p>
+                </div>
               </article>
             ))}
-          </div>
-
-          <div style={{ marginTop: 28 }}>
-            <Link to="/employees" className="text-btn">
-              View all five departmental personnel →
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* 7. Pricing / Appointments */}
-      <section className="section" id="appointments">
+      {/* SECTION 9 — What Correspondents Say (Honest, no invented reviews) */}
+      <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Schedule of Fees</span>
-            <h2 className="section-title">Establish correspondence</h2>
-            <p className="section-lead">
-              All rates are in INR and include domestic shipping across India. This is a paid
-              physical mail subscription — no digital spam, no automatic drama.
-            </p>
-          </div>
-
-          <div className="grid-4">
-            {PRICING_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                className={`pricing-card ${plan.recommended ? 'recommended' : ''}`}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="mono doc-card-code">{plan.code}</span>
-                  {plan.savingsText && <span className="stamp">{plan.savingsText}</span>}
-                </div>
-                <h3 className="doc-card-title">{plan.name}</h3>
-                <div>
-                  <p className="pricing-amount">{formatINR(plan.price)}</p>
-                  <p className="pricing-note mono">{plan.billingNote}</p>
-                </div>
-                <p style={{ fontSize: 13.5, color: 'var(--ink-soft)' }}>{plan.summary}</p>
-                <ul className="pricing-list">
-                  {plan.included.map((item) => (
-                    <li key={item}>
-                      <Check size={14} color="var(--forest)" style={{ marginTop: 3, flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={`/apply?plan=${plan.id}`}
-                  className={`btn ${plan.recommended ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ marginTop: 'auto', width: '100%' }}
-                >
-                  Request Appointment
-                </Link>
-              </article>
-            ))}
+          <div className="reviews-empty-card">
+            <div style={{ maxWidth: 620 }}>
+              <span className="tag">What Correspondents Say</span>
+              <h2 className="section-title" style={{ marginTop: 10, marginBottom: 8 }}>
+                Our first wall of notes is waiting for you.
+              </h2>
+              <p style={{ color: 'var(--ink-soft)', fontSize: 15.5 }}>
+                We don’t invent fake testimonials, star ratings, or subscriber counts. Once the
+                January envelopes land in real mailboxes, verified correspondent notes and reply
+                card scans will appear right here.
+              </p>
+            </div>
+            <a href="#subscribe" className="btn btn-marigold">
+              <Mail size={17} /> Be One of the First
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 8. Final Invitation */}
-      <section className="section-tight" style={{ borderBottom: 'none' }}>
+      {/* SECTION 10 — Final Subscription CTA */}
+      <section className="section" style={{ background: 'var(--forest)', color: '#fffdf8', borderBottom: 'none' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 680 }}>
-          <span className="eyebrow">Final Notice</span>
-          <h2 className="section-title">Your correspondence has been requested.</h2>
-          <p className="section-lead" style={{ marginBottom: 28 }}>
-            The department would appreciate your cooperation. Applications take under two minutes
-            and produce a permanent (entirely unofficial) registration number.
+          <h2 className="section-title" style={{ color: '#fffdf8', marginBottom: 14 }}>
+            Give yourself something unusual to look forward to.
+          </h2>
+          <p style={{ fontSize: 17, color: '#dce6df', marginBottom: 26 }}>
+            Monthly physical mail starting at {formatINR(499)}. Free shipping across India.
           </p>
-          <Link to="/apply" className="btn btn-primary">
-            Apply for Correspondence <ArrowRight size={16} />
-          </Link>
+          <a href="#subscribe" className="btn btn-marigold">
+            JOIN THE MAIL CLUB <ArrowRight size={17} />
+          </a>
         </div>
       </section>
     </>
