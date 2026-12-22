@@ -1,93 +1,68 @@
-import { useState, useEffect } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ShoppingBag, Menu, X, User } from 'lucide-react';
-import { DepartmentSeal } from './DepartmentSeal';
+import { useState } from 'react';
+import { Outlet, Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import { SoonishLogo } from './SoonishLogo';
-import { CartDrawer } from './CartDrawer';
-import { useCart } from '../context/CartContext';
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { totalCount, setIsOpen } = useCart();
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    setMenuOpen(false);
-  }, [pathname]);
-
-  const marqueeText =
-    'SOONISH — SOMETHING TO LOOK FORWARD TO  //  THE DEPT. OF NONSENSICAL THINGS  //  NOTHING TOO TRIVIAL  //  ₹499/MONTH  //  ';
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <div className="announcement-bar" role="region" aria-label="Announcement">
-        <div className="marquee-track">
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
-        </div>
+    <>
+      <div className="announcement-bar">
+        Founding Batch 01 · Looking for our first 10 correspondents · First dispatch: 10 January 2027
       </div>
 
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="brand-link" aria-label="SOONISH Home">
-            <SoonishLogo height={26} color="#171717" accent="#304FFE" />
-            <span className="brand-sub">Dept. of Nonsensical Things</span>
+          <Link to="/" aria-label="SOONISH Home">
+            <SoonishLogo height={22} color="#22271D" accent="#596B45" />
           </Link>
 
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <a href="/#subscribe" className="nav-item">Subscribe</a>
-            <NavLink to="/archives" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              Editions
-            </NavLink>
-            <NavLink to="/employees" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              People
-            </NavLink>
-            <NavLink to="/about" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              About
-            </NavLink>
+          <nav className="header-nav" aria-label="Primary navigation">
+            <a href="#department">The Department</a>
+            <a href="#employees">Employees</a>
+            <a href="#inside">Inside the Envelope</a>
+            <a href="#faq">FAQ</a>
           </nav>
 
           <div className="header-actions">
+            <a href="#join" className="btn btn-primary btn-sm">
+              Join the Mail Club
+            </a>
             <button
               type="button"
-              className="icon-btn"
-              onClick={() => setIsOpen(true)}
-              aria-label={`Open cart (${totalCount} items)`}
-            >
-              <ShoppingBag size={18} />
-              {totalCount > 0 && <span className="cart-badge">{totalCount}</span>}
-            </button>
-            <Link to="/apply" className="icon-btn accent-green" aria-label="Checkout">
-              <User size={18} />
-            </Link>
-            <button
-              type="button"
-              className="icon-btn accent-yellow mobile-only"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              className="mobile-menu-btn"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((o) => !o)}
             >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
-          <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
-            <a href="/#subscribe" onClick={() => setMenuOpen(false)}>Subscribe</a>
-            <Link to="/archives" onClick={() => setMenuOpen(false)}>Previous Editions</Link>
-            <Link to="/employees" onClick={() => setMenuOpen(false)}>The People</Link>
-            <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
-            <Link to="/apply" className="btn btn-dark" onClick={() => setMenuOpen(false)}>
-              Join the Mail Club
-            </Link>
-          </nav>
+          <div
+            style={{
+              background: 'var(--paper-raised)',
+              borderTop: '1px solid var(--line)',
+              padding: '1rem var(--gutter) 1.25rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.85rem',
+            }}
+          >
+            <a href="#department" onClick={() => setMenuOpen(false)}>The Department</a>
+            <a href="#employees" onClick={() => setMenuOpen(false)}>Employees</a>
+            <a href="#inside" onClick={() => setMenuOpen(false)}>Inside the Envelope</a>
+            <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+            <a href="#join" className="btn btn-primary btn-sm" onClick={() => setMenuOpen(false)}>
+              Join the Mail Club — ₹499/month
+            </a>
+          </div>
         )}
       </header>
 
-      <main style={{ flex: 1 }}>
+      <main>
         <Outlet />
       </main>
 
@@ -95,51 +70,50 @@ export function Layout() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <SoonishLogo height={34} color="#F5F1E8" accent="#D7F05A" />
-              <p className="mono" style={{ fontSize: 12, color: 'var(--lime)', margin: '10px 0 18px' }}>
+              <SoonishLogo height={24} color="#22271D" accent="#596B45" />
+              <p
+                style={{
+                  marginTop: '0.85rem',
+                  fontFamily: 'var(--font-serif)',
+                  fontStyle: 'italic',
+                  fontSize: '1.1rem',
+                  color: 'var(--olive-deep)',
+                }}
+              >
                 Something to look forward to.
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <DepartmentSeal size={54} onDark />
-                <p style={{ fontSize: 13.5, color: '#ded9cc', maxWidth: 320 }}>
-                  First product: <strong>The Department of Nonsensical Things</strong> (Est. 1924,
-                  New Delhi). Motto: <em>“Nothing Too Trivial.”</em>
-                </p>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.86rem', color: 'var(--muted)', maxWidth: '34ch' }}>
+                The Department of Miscellaneous Affairs is fictional. The physical correspondence is real.
+              </p>
+            </div>
+
+            <div>
+              <div className="spec-label" style={{ marginBottom: '0.75rem' }}>Navigate</div>
+              <div className="footer-links">
+                <a href="#department">Explore the Department</a>
+                <a href="#employees">Meet the Employees</a>
+                <a href="#inside">What’s Inside</a>
+                <a href="#join">Founding Batch (10)</a>
+                <a href="#faq">FAQ</a>
               </div>
             </div>
 
             <div>
-              <h3 className="mono" style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aba698' }}>
-                Index
-              </h3>
-              <ul className="footer-links">
-                <li><a href="/#subscribe">Subscribe</a></li>
-                <li><Link to="/archives">Previous Editions</Link></li>
-                <li><Link to="/employees">The People</Link></li>
-                <li><Link to="/about">About</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="mono" style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aba698' }}>
-                Mailroom
-              </h3>
-              <ul className="footer-links">
-                <li>Free shipping across India</li>
-                <li>Dispatched 1st–7th monthly</li>
-                <li>hello@soonish.in</li>
-              </ul>
+              <div className="spec-label" style={{ marginBottom: '0.75rem' }}>Dispatch Details</div>
+              <div className="footer-links" style={{ fontSize: '0.88rem' }}>
+                <span>₹499/month</span>
+                <span>First batch: 10 correspondents</span>
+                <span>First dispatch: 10 January 2027</span>
+              </div>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} SOONISH</span>
-            <span>DEPT. OF NONSENSICAL THINGS // NOTHING TOO TRIVIAL</span>
+            <span>© 2026 SOONISH · The Department of Miscellaneous Affairs</span>
+            <span>Parent brand: SOONISH · Product 01: Mail Club</span>
           </div>
         </div>
       </footer>
-
-      <CartDrawer />
-    </div>
+    </>
   );
 }

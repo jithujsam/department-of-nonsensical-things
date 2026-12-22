@@ -1,79 +1,33 @@
 /**
- * THE DEPARTMENT OF NONSENSICAL THINGS — MAIL CLUB DATA
- * Edit pricing, editions, and copy here in one place.
+ * SOONISH — THE DEPARTMENT OF MISCELLANEOUS AFFAIRS
+ * Central content & product configuration.
  */
+
+export const FOUNDING_BATCH = {
+  price: 499,
+  priceLabel: '₹499/month',
+  batchSize: 10,
+  firstDispatchDate: '10 January 2027',
+  shippingStatus: 'Domestic shipping details to be confirmed prior to payment collection.',
+};
 
 export const PRICING_PLANS = [
   {
     id: 'monthly',
-    code: '1 MONTH',
-    name: '1 Month',
+    code: 'FOUNDING BATCH · 01',
+    name: 'Founding Correspondent',
     months: 1,
     price: 499,
     effectiveMonthly: 499,
     savings: 0,
-    badge: null,
-    accent: 'neutral',
-    summary: 'Try one envelope. No strings attached.',
+    badge: 'FIRST 10',
+    accent: 'olive',
+    summary: 'Monthly physical correspondence from The Department of Miscellaneous Affairs.',
     included: [
       '1 monthly physical envelope',
-      'Mini-zine + letter + 4–6 printed pieces',
-      'Physical reply card included',
-      'Free shipping across India',
-    ],
-  },
-  {
-    id: 'quarterly',
-    code: '3 MONTHS',
-    name: '3 Months',
-    months: 3,
-    price: 1399,
-    effectiveMonthly: 466,
-    savings: 98,
-    badge: 'POPULAR',
-    accent: 'marigold',
-    summary: 'Three consecutive drops. Save ₹98.',
-    included: [
-      '3 monthly physical envelopes',
-      'All 5 categories in every issue',
-      'Priority filing of your reply cards',
-      'Free shipping across India',
-    ],
-  },
-  {
-    id: 'biannual',
-    code: '6 MONTHS',
-    name: '6 Months',
-    months: 6,
-    price: 2699,
-    effectiveMonthly: 450,
-    savings: 295,
-    badge: null,
-    accent: 'forest',
-    summary: 'Half a year of strange post. Save ₹295.',
-    included: [
-      '6 monthly physical envelopes',
-      'All 5 categories in every issue',
-      'Occasional bonus archival slips',
-      'Free shipping across India',
-    ],
-  },
-  {
-    id: 'annual',
-    code: '12 MONTHS',
-    name: '12 Months',
-    months: 12,
-    price: 4999,
-    effectiveMonthly: 417,
-    savings: 989,
-    badge: 'BEST VALUE',
-    accent: 'terracotta',
-    summary: 'Full year + Correspondent ID card. Save ₹989.',
-    included: [
-      '12 monthly physical envelopes',
-      'Printed Correspondent ID card',
-      'Annual printed edition index',
-      'Free shipping across India',
+      'Letter from the department head + reports & stories',
+      'Puzzles, activities & collectible printed pieces',
+      'Occasional opportunities to write back',
     ],
   },
 ];
@@ -82,86 +36,79 @@ export const ENVELOPE_CATEGORIES = [
   {
     key: 'read',
     label: 'READ',
-    title: 'Mini-zines & stories',
-    description: 'Short, funny, slightly absurd essays, field notes, and a monthly letter from the Head of Department.',
+    title: 'Letters, reports & stories',
+    description: 'Letters from the department head, departmental reports, and curious narratives from a forgotten desk.',
     image: '/images/zine-closeup.jpg',
-    tint: 'butter',
-    itemTag: 'Zine + Letter',
+    itemTag: 'Letter + Report',
   },
   {
     key: 'discover',
     label: 'DISCOVER',
-    title: 'Findings & photos',
-    description: 'Peculiar observations, analog-style photo prints, and tiny research slips on things nobody else bothered documenting.',
+    title: 'Unusual findings',
+    description: 'Forgotten stories, peculiar observations, and interesting facts nobody else bothered filing away.',
     image: '/images/envelope-burst.jpg',
-    tint: 'sage',
-    itemTag: 'Prints + Notes',
+    itemTag: 'Field Notes',
   },
   {
     key: 'play',
     label: 'PLAY',
-    title: 'Puzzles & ciphers',
-    description: 'Crosswords, visual brainteasers, and paper experiments built to be scribbled on with a real pen.',
+    title: 'Puzzles & activities',
+    description: 'Paper puzzles, ciphers, and small activities meant to be solved with an actual pen.',
     image: '/images/zine-closeup.jpg',
-    tint: 'blush',
     itemTag: 'Puzzle Sheet',
   },
   {
     key: 'keep',
     label: 'KEEP',
     title: 'Collectible artefacts',
-    description: 'Risograph postcards, employee slips, mini posters, and weird official-looking documents you’ll actually pin on your wall.',
+    description: 'Printed ephemera, archival slips, and unexpected little objects worth pinning up or keeping in a drawer.',
     image: '/images/envelope-burst.jpg',
-    tint: 'butter',
-    itemTag: 'Postcards + Art',
+    itemTag: 'Collectibles',
   },
   {
     key: 'return',
     label: 'RETURN',
-    title: 'Reply cards',
-    description: 'A physical postcard to write back, vote on department drama, or report a tiny anomaly from your own city.',
+    title: 'Ongoing correspondence',
+    description: 'Occasional reply cards and invitations to write back and take part in the department’s ongoing files.',
     image: '/images/envelope-flatlay.jpg',
-    tint: 'sage',
     itemTag: 'Write Back',
   },
 ];
 
-export const CLOSER_LOOK_ITEMS = [
+export const ARCHIVE_TIMELINE = [
   {
-    num: '01',
-    title: 'The Head’s Monthly Letter',
-    desc: 'Sets the tone for the issue in one crisp page — dry, witty, and printed on thick uncoated stock.',
+    ref: 'FILE 01 / ORIGIN',
+    title: 'Established for the overlooked',
+    body: 'The Department of Miscellaneous Affairs was founded to investigate the unusual, the overlooked, and the unnecessarily interesting—matters too small for a ministry, yet too curious to ignore.',
   },
   {
-    num: '02',
-    title: 'Departmental Mini-Zine',
-    desc: 'A staple-bound pocket read filled with odd lists, micro-essays, and illustrations.',
+    ref: 'FILE 02 / INTERRUPTION',
+    title: 'Quietly forgotten by the rest',
+    body: 'Somewhere between budget revisions and reshuffled corridors, the rest of the administration forgot the department existed. The memos stopped arriving. Nobody turned off the desk lamps.',
   },
   {
-    num: '03',
-    title: 'Paper Puzzle or Cipher',
-    desc: 'No apps, no QR codes. Just a grid, a pencil, and a slightly stubborn afternoon.',
+    ref: 'FILE 03 / CONTINUITY',
+    title: 'The employees never stopped',
+    body: 'Out of habit, pride, or mild stubbornness, its staff kept logging reports, collecting findings, and stamping documents as though the nation still depended on them.',
   },
   {
-    num: '04',
-    title: 'Collectible Postcards & Photos',
-    desc: 'Colorful prints designed to live on your desk, fridge, or pinboard.',
-  },
-  {
-    num: '05',
-    title: 'The Reply Card',
-    desc: 'Your ticket into the next issue. We read every card that lands back in our mailbox.',
+    ref: 'FILE 04 / PRESENT DAY',
+    title: 'Reaching out by snail mail',
+    body: 'Now they are trying to restore the department’s former glory by writing to people outside the building. They chose physical mail largely because they haven’t quite figured out email yet.',
   },
 ];
 
+/**
+ * Existing project character roster (preserved verbatim from source data).
+ */
 export const EMPLOYEES = [
   {
     id: 'venkataraman',
     name: 'S. Venkataraman',
     role: 'Measurements & Mild Obsessions',
     initials: 'SV',
-    color: 'var(--forest)',
     bio: 'Times how long railway tea takes to cool and refuses to round fourteen minutes up to fifteen.',
+    contribution: 'Field measurements, curious tables & annotated slips.',
     line: '“Numbers have feelings. Mostly annoyance.”',
   },
   {
@@ -169,8 +116,8 @@ export const EMPLOYEES = [
     name: 'Meera Deshmukh',
     role: 'Minor Anomalies',
     initials: 'MD',
-    color: 'var(--terracotta)',
     bio: 'Logs left-handed staircases, unscheduled sparrows, and every weird note mailed in by subscribers.',
+    contribution: 'Unusual discoveries & correspondent field reports.',
     line: '“The city is full of objects that lost their instructions.”',
   },
   {
@@ -178,8 +125,8 @@ export const EMPLOYEES = [
     name: 'Arjun Chatterjee',
     role: 'Puzzles & Paperwork',
     initials: 'AC',
-    color: 'var(--marigold)',
     bio: 'Owns forty-three rubber stamps and turns simple errands into solvable mini-mysteries.',
+    contribution: 'Monthly puzzles, ciphers & bureaucratic activities.',
     line: '“If a form is too easy, you miss the joke.”',
   },
   {
@@ -187,42 +134,72 @@ export const EMPLOYEES = [
     name: 'Rukmini Nair',
     role: 'Archives & Misplaced Paper',
     initials: 'RN',
-    color: '#2d3a4a',
     bio: 'Packs every envelope, defends cotton twine, and believes paper never asks for a software update.',
+    contribution: 'Assembled envelopes, collectibles & archival packaging.',
     line: '“Paper doesn’t crash. It just gets softer.”',
   },
+];
+
+export const FAQ_ITEMS = [
+  {
+    q: 'What exactly is the Department of Miscellaneous Affairs?',
+    a: 'It is a fictional government department created by SOONISH. Its employees investigate the unusual, the overlooked, and the unnecessarily interesting—and share their work with subscribers through monthly physical mail.',
+  },
+  {
+    q: 'Is the department real?',
+    a: 'The department is fictional. The mail is real. Every month, a physical envelope filled with printed correspondence actually arrives at your doorstep.',
+  },
+  {
+    q: 'What is this mail club?',
+    a: 'It is SOONISH’s first product: a monthly physical correspondence club priced at ₹499/month, opening with a founding batch of 10 correspondents.',
+  },
+  {
+    q: 'What will I receive every month?',
+    a: 'Each envelope contains a letter from the department head, departmental reports and curious stories, unusual discoveries, puzzles or small activities, collectible printed items, and occasional opportunities to write back.',
+  },
+  {
+    q: 'When will my first envelope be dispatched?',
+    a: 'The founding batch of 10 envelopes is scheduled for dispatch on 10 January 2027.',
+  },
+  {
+    q: 'Is shipping included in the price?',
+    a: 'To be confirmed: exact shipping inclusion and delivery coverage details are still being finalised and will be confirmed clearly before any payment is collected.',
+  },
+  {
+    q: 'Can I write back to the department?',
+    a: 'Yes. Envelopes include occasional opportunities to correspond with the department and send notes back into its ongoing files.',
+  },
+  {
+    q: 'Is this a recurring subscription?',
+    a: 'The product is structured as a monthly mail club at ₹499/month. Final billing mechanics (manual renewal vs. automatic recurring payment) will be confirmed once payment integration is connected.',
+  },
+  {
+    q: 'Can I gift a subscription?',
+    a: 'To be confirmed: gifting options have not yet been finalised for the founding batch of 10 correspondents.',
+  },
+  {
+    q: 'What happens if my envelope doesn’t arrive?',
+    a: 'To be confirmed: the formal replacement and lost-mail policy will be published alongside checkout before the 10 January 2027 dispatch.',
+  },
+];
+
+export const CLOSER_LOOK_ITEMS = [
+  { num: '01', title: 'Letter from the Department Head', desc: 'Opens each month’s dispatch on thick uncoated stock.' },
+  { num: '02', title: 'Departmental Reports & Stories', desc: 'Curious narratives and odd little investigations.' },
+  { num: '03', title: 'Puzzles & Paper Activities', desc: 'Designed to be solved with a pen, not a screen.' },
+  { num: '04', title: 'Collectible Printed Artefacts', desc: 'Postcards, archival slips, and keepsakes.' },
+  { num: '05', title: 'Reply Opportunities', desc: 'Write back and become part of the department’s story.' },
 ];
 
 export const PREVIOUS_EDITIONS = [
   {
     id: 'jan-2027',
     month: 'January 2027',
-    tag: 'LATEST DROP',
-    title: 'The Missing Tuesday Issue',
-    desc: 'Sample edition mockup — transit timetables, a crossword about excuses, and two risograph postcards.',
+    tag: 'FOUNDING DISPATCH',
+    title: 'Batch 01 — Inaugural Correspondence',
+    desc: 'First dispatch for the founding 10 correspondents. Scheduled for 10 January 2027.',
     image: '/images/envelope-burst.jpg',
-    tint: 'butter',
     isCurrent: true,
-  },
-  {
-    id: 'dec-2026',
-    month: 'December 2026',
-    tag: 'ARCHIVE #03',
-    title: 'Unclaimed Umbrellas & Alibis',
-    desc: 'Sample edition mockup — weather forecasts that aged terribly, plus a pocket mini-zine of rainy-day observations.',
-    image: '/images/zine-closeup.jpg',
-    tint: 'sage',
-    isCurrent: false,
-  },
-  {
-    id: 'nov-2026',
-    month: 'November 2026',
-    tag: 'ARCHIVE #02',
-    title: 'Quiet Tea Stalls of Nowhere',
-    desc: 'Sample edition mockup — illustrated field notes, a folded tea-cooling chart, and a stamped reply card.',
-    image: '/images/envelope-flatlay.jpg',
-    tint: 'blush',
-    isCurrent: false,
   },
 ];
 
@@ -239,5 +216,5 @@ export function generateRegistrationNumber() {
   const block = Math.floor(1000 + Math.random() * 9000);
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
   const suffix = letters[Math.floor(Math.random() * letters.length)];
-  return `DNT-${year}-${block}-${suffix}`;
+  return `DMA-${year}-${block}-${suffix}`;
 }

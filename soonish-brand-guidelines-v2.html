@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOONISH — Official Brand Guidelines V2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       SOONISH V2.1 DESIGN SYSTEM — COBALT, KRAFT & WARM PAPER
+       Cobalt Blue (#304FFE) · Kraft Brown (#B88A5A) · Warm Paper (#F5F1E8)
+       Dark ink is a derived neutral for readable typography, not an accent.
+       ===================================================================== */
+    :root {
+      /* Three Primary Brand Colours */
+      --cobalt: #304FFE;
+      --kraft: #B88A5A;
+      --paper: #F5F1E8;
+
+      /* Derived Neutral Ink (for readable typography only) */
+      --ink: #1F1B17;
+
+      /* Tonal Surface & State Hierarchy (derived strictly from base colours) */
+      --paper-surface: color-mix(in srgb, var(--paper) 68%, #FFFFFF 32%);
+      --paper-tint: color-mix(in srgb, var(--paper) 90%, var(--kraft) 10%);
+      --paper-deep: color-mix(in srgb, var(--paper) 78%, var(--kraft) 22%);
+
+      --kraft-soft: color-mix(in srgb, var(--kraft) 16%, var(--paper) 84%);
+      --kraft-deep: color-mix(in srgb, var(--kraft) 82%, var(--ink) 18%);
+      --kraft-line: color-mix(in srgb, var(--kraft) 34%, transparent);
+
+      --ink-secondary: color-mix(in srgb, var(--ink) 74%, var(--paper) 26%);
+      --ink-muted: color-mix(in srgb, var(--ink) 54%, var(--paper) 46%);
+      --ink-line: color-mix(in srgb, var(--ink) 11%, transparent);
+      --ink-line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+
+      --cobalt-hover: color-mix(in srgb, var(--cobalt) 88%, var(--ink) 12%);
+      --cobalt-soft: color-mix(in srgb, var(--cobalt) 10%, var(--paper) 90%);
+      --cobalt-wash: color-mix(in srgb, var(--cobalt) 18%, var(--paper) 82%);
+      --cobalt-line: color-mix(in srgb, var(--cobalt) 28%, transparent);
+
+      /* Typography */
+      --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* G2-Continuous Curvature Scale */
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 34px;
+
+      /* Motion */
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Layout */
+      --nav-w: 248px;
+      --max-w: 1080px;
+      --gutter: clamp(1.25rem, 3.5vw, 3rem);
+    }
+
+    /* Superellipse / G2-continuous corner smoothing where supported */
+    .sq-xs { border-radius: var(--radius-xs); corner-shape: squircle; }
+    .sq-sm { border-radius: var(--radius-sm); corner-shape: squircle; }
+    .sq-md { border-radius: var(--radius-md); corner-shape: squircle; }
+    .sq-lg { border-radius: var(--radius-lg); corner-shape: squircle; }
+    .sq-xl { border-radius: var(--radius-xl); corner-shape: squircle; }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      line-height: 1.62;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0;
+    }
+    p { margin: 0; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Subtle OO motion */
+    @keyframes ooFloat {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    @keyframes ooDash {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes ooPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    .oo-anim-dash {
+      stroke-dasharray: 28 12;
+      animation: ooDash 3.6s linear infinite;
+    }
+    .oo-anim-float { animation: ooFloat 4.5s ease-in-out infinite; }
+    .oo-loader-dot {
+      transform-origin: center;
+      animation: ooPulse 1.4s ease-in-out infinite;
+    }
+    .oo-loader-dot:nth-child(2) { animation-delay: 0.35s; }
+
+    /* =====================================================================
+       SHELL & SIDEBAR NAVIGATION
+       ===================================================================== */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--nav-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.5rem 1.15rem;
+      background: var(--paper-surface);
+      border-right: 1px solid var(--ink-line);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .sidebar-head {
+      padding-bottom: 1.15rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--ink-line);
+    }
+    .version-pill {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.2rem 0.55rem;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      transition: background 0.18s var(--ease-soft), color 0.18s var(--ease-soft);
+    }
+    .nav-list a:hover {
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+    .nav-list a.active {
+      background: var(--cobalt);
+      color: var(--paper);
+      font-weight: 500;
+    }
+    .nav-list a.active .nav-idx { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+    .nav-idx {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      min-width: 1.3rem;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--ink-line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--paper-surface);
+      border-bottom: 1px solid var(--ink-line);
+      padding: 0.8rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main Flow */
+    .main { min-width: 0; }
+    .section {
+      padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
+      border-bottom: 1px solid var(--ink-line);
+    }
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 0.9rem;
+    }
+    .eyebrow .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.45rem;
+      background: var(--cobalt-soft);
+      border-radius: 6px;
+      corner-shape: squircle;
+    }
+    .sec-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      margin-bottom: 1rem;
+      max-width: 22ch;
+    }
+    .sec-lead {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--ink-secondary);
+      max-width: 60ch;
+      line-height: 1.65;
+    }
+
+    /* Grid Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .mt-1 { margin-top: 0.75rem; }
+    .mt-2 { margin-top: 1.5rem; }
+    .mt-3 { margin-top: 2.25rem; }
+
+    /* Surface Cards */
+    .surface {
+      background: var(--paper-surface);
+      border: 1px solid var(--ink-line);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+    }
+    .surface-tint {
+      background: var(--paper-tint);
+      border: 1px solid var(--ink-line);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+    }
+    .surface-cobalt {
+      background: var(--cobalt);
+      color: var(--paper);
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+    }
+    .surface-ink {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+    }
+
+    /* =====================================================================
+       REUSABLE UI BUTTONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-soft);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: var(--paper);
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-secondary {
+      background: var(--paper-surface);
+      color: var(--ink);
+      border-color: var(--ink-line-strong);
+    }
+    .btn-secondary:hover { background: var(--paper-tint); }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn-ink:hover { background: var(--ink-secondary); }
+    .btn-text {
+      background: transparent;
+      color: var(--cobalt);
+      padding-left: 0.4rem;
+      padding-right: 0.4rem;
+    }
+    .btn-text:hover { background: var(--cobalt-soft); }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background: var(--paper-tint);
+      color: var(--ink);
+      border-color: var(--ink-line);
+    }
+    .btn-icon:hover { background: var(--cobalt-soft); color: var(--cobalt); }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+    .badge.cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
+    .badge.solid-cobalt { background: var(--cobalt); color: var(--paper); }
+    .badge.ink { background: var(--ink); color: var(--paper); }
+
+    /* =====================================================================
+       01. COVER / INTRO HERO
+       ===================================================================== */
+    .hero-card {
+      background: var(--cobalt);
+      color: var(--paper);
+      padding: clamp(2.5rem, 6vw, 4.5rem);
+      border-radius: var(--radius-xl);
+      corner-shape: squircle;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-oo-bg {
+      position: absolute;
+      right: -80px;
+      bottom: -70px;
+      width: 440px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      opacity: 0.86;
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 500;
+      margin-top: 1.5rem;
+      max-width: 28ch;
+      opacity: 0.96;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 2rem;
+    }
+    .hero-chip {
+      padding: 0.35rem 0.75rem;
+      background: color-mix(in srgb, var(--paper) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+    }
+
+    /* =====================================================================
+       02. JOURNEY / ANTICIPATION TIMELINE
+       ===================================================================== */
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .journey-step {
+      background: var(--paper-surface);
+      border: 1px solid var(--ink-line);
+      padding: 1.35rem;
+      border-radius: var(--radius-md);
+      corner-shape: squircle;
+      position: relative;
+      transition: transform 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
+    }
+    .journey-step:hover {
+      transform: translateY(-2px);
+      border-color: var(--cobalt-line);
+    }
+    .journey-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cobalt);
+      margin-bottom: 0.65rem;
+    }
+
+    /* =====================================================================
+       05. THREE-COLOUR SWATCHES
+       ===================================================================== */
+    .swatch-card {
+      background: var(--paper-surface);
+      border: 1px solid var(--ink-line);
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-soft);
+    }
+    .swatch-card:hover { transform: translateY(-2px); }
+    .swatch-fill {
+      height: 165px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .swatch-meta {
+      padding: 1.15rem 1.25rem;
+      font-size: 0.85rem;
+    }
+    .swatch-meta h4 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .swatch-codes {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+    .ratio-track {
+      display: flex;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      overflow: hidden;
+      border: 1px solid var(--ink-line);
+      margin-top: 0.75rem;
+    }
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* =====================================================================
+       07. UI GEOMETRY / SQUIRCLE DEMO
+       ===================================================================== */
+    .corner-demo-box {
+      height: 92px;
+      background: var(--cobalt-soft);
+      border: 1.5px solid var(--cobalt);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cobalt);
+    }
+
+    /* =====================================================================
+       08. INTERACTIVE COMPONENT LIBRARY
+       ===================================================================== */
+    .comp-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.9rem;
+    }
+    .field {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      background: var(--paper);
+      border: 1px solid var(--ink-line-strong);
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+    .tabs {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--paper-tint);
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      gap: 4px;
+    }
+    .tab-btn {
+      padding: 0.42rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+      cursor: pointer;
+      transition: all 0.16s var(--ease-soft);
+    }
+    .tab-btn.active {
+      background: var(--paper-surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink-line-strong);
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .stepper button:hover { background: var(--cobalt-soft); color: var(--cobalt); }
+    .stepper span {
+      min-width: 34px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .tooltip-wrap { position: relative; display: inline-block; }
+    .tooltip-bubble {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .tooltip-wrap:hover .tooltip-bubble { opacity: 1; }
+
+    .progress-track {
+      height: 8px;
+      background: var(--paper-tint);
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--cobalt);
+      border-radius: var(--radius-xs);
+      corner-shape: squircle;
+    }
+
+    /* Dialog Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--ink) 45%, transparent);
+      display: none;
+      place-items: center;
+      padding: 1.5rem;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      max-width: 440px;
+      width: 100%;
+      background: var(--paper-surface);
+      padding: 1.75rem;
+      border: 1px solid var(--ink-line);
+      border-radius: var(--radius-xl);
+      corner-shape: squircle;
+    }
+
+    /* Photo Cards */
+    .photo-card {
+      background: var(--paper-surface);
+      border: 1px solid var(--ink-line);
+      border-radius: var(--radius-lg);
+      corner-shape: squircle;
+      overflow: hidden;
+    }
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      background: var(--paper-tint);
+      overflow: hidden;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%) contrast(1.04);
+    }
+    .photo-info { padding: 1rem 1.15rem; }
+    .photo-info h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .photo-info p { font-size: 0.84rem; color: var(--ink-muted); }
+
+    /* Departmental 3-colour Stamp Filter */
+    .dnt-seal-recolored {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      border: 1px solid var(--cobalt-line);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.65rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+      corner-shape: squircle;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s var(--ease-soft);
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Table */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 1.25rem;
+    }
+    .clean-table th, .clean-table td {
+      text-align: left;
+      padding: 0.75rem 0.6rem;
+      border-bottom: 1px solid var(--ink-line);
+    }
+    .clean-table th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid-4, .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        height: calc(100vh - 56px);
+        transform: translateX(-100%);
+        transition: transform 0.22s var(--ease-soft);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-4, .journey { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      .sidebar, .mobile-bar, .toast, .modal-backdrop { display: none !important; }
+      .shell { display: block; }
+      .section { page-break-inside: avoid; break-inside: avoid; padding: 2rem 1.25rem; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Bar -->
+  <header class="mobile-bar">
+    <span class="brand-lockup" style="font-size: 19px; color: var(--ink);">
+      S<svg width="30" height="16" viewBox="0 0 78 42" fill="none" style="margin: 0 -1px;"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>NISH
+    </span>
+    <button class="btn btn-secondary" style="padding:0.35rem 0.75rem;font-size:0.8rem;" id="menuToggle">Menu</button>
+  </header>
+
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span class="brand-lockup" style="font-size: 21px; color: var(--ink);">
+          S<svg width="33" height="18" viewBox="0 0 78 42" fill="none" style="margin: 0 -1px;"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>NISH
+        </span>
+        <div><span class="version-pill">Guidelines V2.0</span></div>
+      </div>
+
+      <nav aria-label="Brand guideline sections">
+        <ul class="nav-list" id="navList">
+          <li><a href="#intro"><span class="nav-idx">01</span>Brand Introduction</a></li>
+          <li><a href="#philosophy"><span class="nav-idx">02</span>Philosophy &amp; UI</a></li>
+          <li><a href="#direction"><span class="nav-idx">03</span>Visual Direction</a></li>
+          <li><a href="#logo"><span class="nav-idx">04</span>Logo System</a></li>
+          <li><a href="#colour"><span class="nav-idx">05</span>Three-Colour Palette</a></li>
+          <li><a href="#typography"><span class="nav-idx">06</span>Typography</a></li>
+          <li><a href="#geometry"><span class="nav-idx">07</span>UI Geometry</a></li>
+          <li><a href="#components"><span class="nav-idx">08</span>Component Library</a></li>
+          <li><a href="#graphics"><span class="nav-idx">09</span>Graphic Language</a></li>
+          <li><a href="#photography"><span class="nav-idx">10</span>Photography</a></li>
+          <li><a href="#department"><span class="nav-idx">11</span>Department Identity</a></li>
+          <li><a href="#voice"><span class="nav-idx">12</span>Brand Voice</a></li>
+          <li><a href="#digital"><span class="nav-idx">13</span>Digital Applications</a></li>
+          <li><a href="#physical"><span class="nav-idx">14</span>Physical Applications</a></li>
+          <li><a href="#usage"><span class="nav-idx">15</span>Usage Guidelines</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div>3 Colours · G2 Curvature</div>
+        <div>Contemporary Playful Digital</div>
+        <button class="btn btn-primary" style="width:100%;font-size:0.8rem;padding:0.5rem;" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- 01. BRAND INTRODUCTION / COVER -->
+      <section class="section" id="intro">
+        <div class="section-inner">
+          <div class="hero-card">
+            <svg class="hero-oo-bg oo-anim-float" viewBox="0 0 200 100" fill="none" aria-hidden="true">
+              <path d="M52 16C31.5 16 15 31.2 15 50C15 68.8 31.5 84 52 84C72.5 84 85 65.5 100 50C115 34.5 127.5 16 148 16C168.5 16 185 31.2 185 50C185 68.8 168.5 84 148 84C127.5 84 115 65.5 100 50C85 34.5 72.5 16 52 16Z" stroke="#F5F1E8" stroke-width="16" stroke-linecap="round"/>
+            </svg>
+            <div class="hero-top">
+              <span>SOONISH — Official Brand Guidelines V2.0</span>
+              <span>December 2026 · Complete Visual Repositioning</span>
+            </div>
+            <span class="brand-lockup" style="font-size: clamp(3rem, 8.5vw, 5.8rem); color: var(--paper);">
+              S<svg style="width:1.52em;height:0.84em;margin:0 -0.02em;" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="7.8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>NISH
+            </span>
+            <p class="hero-tagline">Something to look forward to.</p>
+            <div class="hero-meta-row">
+              <span class="hero-chip">Contemporary Playful Digital</span>
+              <span class="hero-chip">Strict 3-Colour System</span>
+              <span class="hero-chip">G2 Squircle Geometry</span>
+              <span class="hero-chip">No Neo-Brutalism</span>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-2">
+            <div class="surface">
+              <span class="badge cobalt">Parent Brand</span>
+              <h3 class="mt-1" style="font-size:1.2rem;">Anticipation by design</h3>
+              <p class="mt-1" style="font-size:0.9rem;color:var(--ink-secondary);">SOONISH builds playful, curious experiences that people genuinely look forward to—built to expand across print, objects, and digital drops.</p>
+            </div>
+            <div class="surface">
+              <span class="badge">Product 01</span>
+              <h3 class="mt-1" style="font-size:1.2rem;">The Department of Nonsensical Things</h3>
+              <p class="mt-1" style="font-size:0.9rem;color:var(--ink-secondary);">A fictional Indian government department that sends real monthly physical correspondence to its unofficial correspondents.</p>
+            </div>
+            <div class="surface">
+              <span class="badge ink">V2.0 Shift</span>
+              <h3 class="mt-1" style="font-size:1.2rem;">Calm, friendly, expressive</h3>
+              <p class="mt-1" style="font-size:0.9rem;color:var(--ink-secondary);">We left behind hard shadows, thick borders, and loud colour blocks for smooth G2 curvature, three disciplined colours, and refined UI craft.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. PHILOSOPHY & UI -->
+      <section class="section" id="philosophy">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">02</span>Philosophy expressed through UI</div>
+          <h2 class="sec-title">“Something to look forward to” is a design principle.</h2>
+          <p class="sec-lead">
+            Not everything needs to be useful or important. Our interface shouldn’t just say anticipation—it should unfold like something on its way to you.
+          </p>
+
+          <div class="journey">
+            <div class="journey-step">
+              <div class="journey-num">01 / Anticipation</div>
+              <h4 style="font-size:1.1rem;">Something is coming</h4>
+              <p class="mt-1" style="font-size:0.86rem;color:var(--ink-secondary);">Upcoming dispatch previews, edition countdowns, and subtle progress cues.</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-num">02 / Arrival</div>
+              <h4 style="font-size:1.1rem;">Something has arrived</h4>
+              <p class="mt-1" style="font-size:0.86rem;color:var(--ink-secondary);">Warm paper surfaces, calm confirmations, and crisp dispatch status updates.</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-num">03 / Discovery</div>
+              <h4 style="font-size:1.1rem;">Something unexpected</h4>
+              <p class="mt-1" style="font-size:0.86rem;color:var(--ink-secondary);">Progressive content reveals, interactive tabs, and gentle hover curiosity.</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-num">04 / Continuation</div>
+              <h4 style="font-size:1.1rem;">More is on its way</h4>
+              <p class="mt-1" style="font-size:0.86rem;color:var(--ink-secondary);">The recurring connected OO loop and collectible edition numbering.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. VISUAL DIRECTION -->
+      <section class="section" id="direction">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">03</span>Visual Direction</div>
+          <h2 class="sec-title">Contemporary, playful digital design.</h2>
+          <p class="sec-lead">Personality without visual aggression. Soft geometry, independent publishing warmth, and disciplined restraint.</p>
+
+          <div class="grid-2 mt-2">
+            <div class="surface">
+              <h3 style="font-size:1.25rem;color:var(--cobalt);">What we are</h3>
+              <ul style="margin:0.85rem 0 0;padding-left:1.2rem;font-size:0.92rem;line-height:1.9;color:var(--ink-secondary);">
+                <li>Modern Gen Z creative branding with real warmth</li>
+                <li>Smooth G2-continuous rounded UI surfaces</li>
+                <li>Expressive yet comfortable typographic hierarchy</li>
+                <li>Subtle physical print references on a clean digital canvas</li>
+              </ul>
+            </div>
+            <div class="surface-tint">
+              <h3 style="font-size:1.25rem;">What we left behind</h3>
+              <ul style="margin:0.85rem 0 0;padding-left:1.2rem;font-size:0.92rem;line-height:1.9;color:var(--ink-secondary);">
+                <li>Brutalist templates, thick black borders, offset drop shadows</li>
+                <li>Aggressive oversized headings and loud multi-colour blocking</li>
+                <li>Traditional luxury stiffness or overly nostalgic vintage tropes</li>
+                <li>Generic SaaS dashboards or childish entertainment aesthetics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. LOGO SYSTEM -->
+      <section class="section" id="logo">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">04</span>Logo System</div>
+          <h2 class="sec-title">The connected OO wordmark.</h2>
+          <p class="sec-lead">Two horizontally stretched O’s linked by a smooth continuous loop—signalling movement, continuity, and something always on its way.</p>
+
+          <div class="grid-3 mt-2">
+            <div class="surface" style="display:grid;place-items:center;min-height:150px;">
+              <span class="brand-lockup" style="font-size:34px;color:var(--ink);">
+                S<svg width="52" height="28" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>NISH
+              </span>
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.85rem;">01 · Primary Wordmark</span>
+            </div>
+
+            <div class="surface" style="display:grid;place-items:center;min-height:150px;">
+              <span class="brand-lockup" style="font-size:34px;color:var(--ink);">
+                S<svg width="52" height="28" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#171717" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#F5F1E8"/><circle cx="57" cy="21" r="2.8" fill="#F5F1E8"/></svg>NISH
+              </span>
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.85rem;">02 · Monochrome</span>
+            </div>
+
+            <div class="surface-cobalt" style="display:grid;place-items:center;min-height:150px;">
+              <span class="brand-lockup" style="font-size:34px;color:var(--paper);">
+                S<svg width="52" height="28" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>NISH
+              </span>
+              <span class="mono" style="font-size:0.68rem;opacity:0.8;margin-top:0.85rem;">03 · Cobalt Reversed</span>
+            </div>
+
+            <div class="surface-tint" style="display:grid;place-items:center;min-height:140px;">
+              <svg width="104" height="56" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#171717"/><circle cx="57" cy="21" r="2.8" fill="#171717"/></svg>
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.6rem;">04 · Standalone OO</span>
+            </div>
+
+            <div class="surface" style="display:grid;place-items:center;min-height:140px;">
+              <div class="sq-md" style="width:56px;height:56px;background:var(--cobalt);display:grid;place-items:center;">
+                <svg width="38" height="20" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="9" stroke-linecap="round"/></svg>
+              </div>
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.6rem;">05 · Compact Brand Icon</span>
+            </div>
+
+            <div class="surface-ink" style="display:grid;place-items:center;min-height:140px;">
+              <span class="brand-lockup" style="font-size:32px;color:var(--cobalt);">
+                S<svg width="48" height="26" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="8" stroke-linecap="round"/></svg>NISH
+              </span>
+              <span class="mono" style="font-size:0.68rem;opacity:0.75;margin-top:0.6rem;">06 · Dark Surface Lockup</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. THREE-COLOUR PALETTE -->
+      <section class="section" id="colour">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">05</span>Colour System</div>
+          <h2 class="sec-title">Cobalt, Kraft &amp; Warm Paper.</h2>
+          <p class="sec-lead">Three primary brand colours unite contemporary digital interfaces (Cobalt Blue) with the warmth and tactility of physical correspondence (Kraft Brown &amp; Warm Paper). Dark ink is a derived neutral for readable typography—never an accent colour. Click any swatch to copy.</p>
+
+          <div class="grid-3 mt-2">
+            <div class="swatch-card" data-hex="#304FFE">
+              <div class="swatch-fill" style="background:var(--cobalt);color:var(--paper);">
+                <span class="mono" style="font-size:0.7rem;opacity:0.8;">Primary 01 · Digital Lead</span>
+                <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">Cobalt Blue</span>
+              </div>
+              <div class="swatch-meta">
+                <div class="swatch-codes">HEX #304FFE · RGB 48, 79, 254<br/>CMYK 81, 69, 0, 0</div>
+                <p class="mt-1" style="font-size:0.84rem;color:var(--ink-secondary);">Primary brand recognition, interactive UI, actions, and the recurring OO motif.</p>
+              </div>
+            </div>
+
+            <div class="swatch-card" data-hex="#B88A5A">
+              <div class="swatch-fill" style="background:var(--kraft);color:var(--paper);">
+                <span class="mono" style="font-size:0.7rem;opacity:0.88;">Primary 02 · Tactile Bridge</span>
+                <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">Kraft Brown</span>
+              </div>
+              <div class="swatch-meta">
+                <div class="swatch-codes">HEX #B88A5A · RGB 184, 138, 90<br/>CMYK 22, 42, 66, 9</div>
+                <p class="mt-1" style="font-size:0.84rem;color:var(--ink-secondary);">Physical mail, packaging, subtle borders, warm accents connecting to our first product.</p>
+              </div>
+            </div>
+
+            <div class="swatch-card" data-hex="#F5F1E8">
+              <div class="swatch-fill" style="background:var(--paper);color:var(--ink);border-bottom:1px solid var(--ink-line);">
+                <span class="mono" style="font-size:0.7rem;opacity:0.65;">Primary 03 · Editorial Canvas</span>
+                <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">Warm Paper</span>
+              </div>
+              <div class="swatch-meta">
+                <div class="swatch-codes">HEX #F5F1E8 · RGB 245, 241, 232<br/>CMYK 3, 4, 9, 0</div>
+                <p class="mt-1" style="font-size:0.84rem;color:var(--ink-secondary);">Backgrounds, content surfaces, and calm breathing room across digital &amp; print.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-tint mt-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;">
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <span class="sq-xs" style="width:32px;height:32px;background:var(--ink);display:inline-block;"></span>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Derived Neutral Ink — <code class="mono">#1F1B17</code></div>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Darkened from Warm Paper &amp; Kraft Brown solely for accessible body typography and hairline rules. Not an accent colour.</div>
+              </div>
+            </div>
+            <span class="badge">AAA Contrast (14.9:1 on Paper)</span>
+          </div>
+
+          <div class="mt-2">
+            <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">RECOMMENDED PROPORTIONS (DIGITAL VS PHYSICAL BALANCE)</span>
+            <div class="ratio-track">
+              <div class="ratio-seg" style="width:55%;background:var(--paper);color:var(--ink);">Warm Paper · 55%</div>
+              <div class="ratio-seg" style="width:27%;background:var(--cobalt);color:var(--paper);">Cobalt · 27%</div>
+              <div class="ratio-seg" style="width:18%;background:var(--kraft);color:var(--paper);">Kraft · 18%</div>
+            </div>
+          </div>
+
+          <table class="clean-table mt-2">
+            <thead>
+              <tr><th>Combination</th><th>Contrast Ratio</th><th>WCAG</th><th>Approved Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Derived Ink on Warm Paper</td><td class="mono">14.9 : 1</td><td>AAA</td><td>Body copy, headings, navigation</td></tr>
+              <tr><td>Warm Paper on Cobalt Blue</td><td class="mono">5.6 : 1</td><td>AA+</td><td>Primary buttons, hero cards, OO badges</td></tr>
+              <tr><td>Cobalt Blue on Warm Paper</td><td class="mono">5.6 : 1</td><td>AA+</td><td>Links, eyebrows, active icons, OO mark</td></tr>
+              <tr><td>Derived Ink on Kraft Brown</td><td class="mono">5.3 : 1</td><td>AA+</td><td>Physical packaging copy, labels, stamps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06. TYPOGRAPHY -->
+      <section class="section" id="typography">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">06</span>Typography</div>
+          <h2 class="sec-title">Friendly, expressive, never shouty.</h2>
+
+          <div class="grid-3 mt-2">
+            <div class="surface">
+              <span class="badge cobalt">Display</span>
+              <h3 class="mt-1" style="font-size:1.65rem;">Bricolage Grotesque</h3>
+              <p class="mt-1" style="font-size:0.88rem;color:var(--ink-secondary);">Warm, contemporary character with subtle quirkiness. Weights 500–700 for headlines and brand statements.</p>
+            </div>
+            <div class="surface">
+              <span class="badge">Body &amp; UI</span>
+              <h3 class="mt-1" style="font-family:var(--font-body);font-size:1.55rem;font-weight:600;">Plus Jakarta Sans</h3>
+              <p class="mt-1" style="font-size:0.88rem;color:var(--ink-secondary);">Clean geometric readability across product cards, paragraphs, buttons, and forms. Weights 400–600.</p>
+            </div>
+            <div class="surface">
+              <span class="badge ink">Metadata</span>
+              <h3 class="mt-1 mono" style="font-size:1.3rem;">JetBrains Mono</h3>
+              <p class="mt-1" style="font-size:0.88rem;color:var(--ink-secondary);">Crisp edition numbers, reference codes, section indices, and subtle UI status labels. Weights 400–500.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. UI GEOMETRY -->
+      <section class="section" id="geometry">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">07</span>UI Geometry &amp; Curvature</div>
+          <h2 class="sec-title">G2-continuous squircle corners.</h2>
+          <p class="sec-lead">Using CSS <code>corner-shape: squircle</code> with balanced radius fallbacks, surfaces transition smoothly into their edges—approachable and considered rather than pill-heavy.</p>
+
+          <div class="grid-4 mt-2">
+            <div class="surface-tint" style="padding:1.1rem;">
+              <div class="corner-demo-box sq-xs">8px · XS</div>
+              <p class="mt-1 mono" style="font-size:0.72rem;color:var(--ink-muted);">Badges, tabs, chips</p>
+            </div>
+            <div class="surface-tint" style="padding:1.1rem;">
+              <div class="corner-demo-box sq-sm">12px · SM</div>
+              <p class="mt-1 mono" style="font-size:0.72rem;color:var(--ink-muted);">Buttons, inputs, nav items</p>
+            </div>
+            <div class="surface-tint" style="padding:1.1rem;">
+              <div class="corner-demo-box sq-md">18px · MD</div>
+              <p class="mt-1 mono" style="font-size:0.72rem;color:var(--ink-muted);">Inner cards, tiles</p>
+            </div>
+            <div class="surface-tint" style="padding:1.1rem;">
+              <div class="corner-demo-box sq-xl">34px · XL</div>
+              <p class="mt-1 mono" style="font-size:0.72rem;color:var(--ink-muted);">Hero frames, modals</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. INTERACTIVE COMPONENT LIBRARY -->
+      <section class="section" id="components">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">08</span>Component Design System</div>
+          <h2 class="sec-title">Reusable, interactive UI building blocks.</h2>
+
+          <!-- Nav Preview -->
+          <div class="surface mt-2">
+            <div class="comp-label">Navigation Bar</div>
+            <div class="sq-md" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:0.7rem 1rem;background:var(--paper);border:1px solid var(--ink-line);">
+              <span class="brand-lockup" style="font-size:18px;">S<svg width="28" height="15" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="8" stroke-linecap="round"/></svg>NISH</span>
+              <div style="display:flex;gap:1.25rem;font-size:0.88rem;color:var(--ink-secondary);">
+                <span>Dispatches</span><span>Archives</span><span>About</span>
+              </div>
+              <div style="display:flex;gap:0.5rem;">
+                <button class="btn btn-icon" aria-label="Cart">○</button>
+                <button class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.84rem;" onclick="openModal()">Join club</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-2">
+            <!-- Buttons -->
+            <div class="surface">
+              <div class="comp-label">Buttons &amp; States</div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+                <button class="btn btn-primary" onclick="showToast('Primary action triggered')">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-text">Text link →</button>
+                <button class="btn btn-icon" aria-label="Bookmark">✦</button>
+                <button class="btn btn-primary" disabled>Disabled</button>
+              </div>
+              <div class="comp-label mt-2">Badges &amp; Tooltip</div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+                <span class="badge cobalt">Issue 07</span>
+                <span class="badge solid-cobalt">New dispatch</span>
+                <span class="badge">In transit</span>
+                <div class="tooltip-wrap">
+                  <button class="btn btn-secondary" style="padding:0.35rem 0.7rem;font-size:0.8rem;">Hover me</button>
+                  <span class="tooltip-bubble">Arrives Friday morning</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Forms -->
+            <div class="surface">
+              <div class="comp-label">Form Controls</div>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input class="field" type="email" placeholder="you@domain.com" />
+                <select class="field">
+                  <option>Monthly Dispatch — Physical Mail</option>
+                  <option>Gift Subscription (3 Months)</option>
+                </select>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                  <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.86rem;cursor:pointer;">
+                    <input type="checkbox" checked style="accent-color:var(--cobalt);" /> Notify on dispatch
+                  </label>
+                  <div class="stepper">
+                    <button type="button" id="qtyMinus">−</button>
+                    <span id="qtyVal">1</span>
+                    <button type="button" id="qtyPlus">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabs & Progress -->
+            <div class="surface">
+              <div class="comp-label">Tabs &amp; Progress</div>
+              <div class="tabs" id="demoTabs">
+                <button class="tab-btn active" data-panel="tab1">Preview</button>
+                <button class="tab-btn" data-panel="tab2">Contents</button>
+                <button class="tab-btn" data-panel="tab3">Timeline</button>
+              </div>
+              <p id="tabContent" class="mt-1" style="font-size:0.88rem;color:var(--ink-secondary);min-height:2.4rem;">
+                A sealed kraft envelope with an unlabelled mini-zine and one peculiar request.
+              </p>
+              <div class="comp-label mt-2">Dispatch Progress (68%)</div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+
+            <!-- Loader, Empty State & Dialog -->
+            <div class="surface">
+              <div class="comp-label">Loader, Empty State &amp; Dialog</div>
+              <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+                <svg width="64" height="34" viewBox="0 0 78 42" fill="none" aria-label="Loading">
+                  <path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="6" class="oo-anim-dash" stroke-linecap="round"/>
+                  <circle cx="21" cy="21" r="3" fill="#171717" class="oo-loader-dot"/>
+                  <circle cx="57" cy="21" r="3" fill="#171717" class="oo-loader-dot"/>
+                </svg>
+                <button class="btn btn-secondary" onclick="openModal()">Open dialog</button>
+                <button class="btn btn-text" onclick="showToast('Envelope added to your queue')">Show toast</button>
+              </div>
+              <div class="sq-md mt-2" style="padding:1rem;background:var(--paper-tint);font-size:0.84rem;color:var(--ink-muted);">
+                Empty state: <em>“No dispatches yet—your first one is being assembled.”</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. GRAPHIC LANGUAGE — THE INFINITY BRAND MARK -->
+      <section class="section" id="graphics">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">09</span>Graphic Language · The Infinity Brand Mark</div>
+          <h2 class="sec-title">One continuous shape. Everywhere it matters.</h2>
+          <p class="sec-lead">
+            The connected OO symbol is more than a logo—it’s SOONISH’s signature graphic language communicating continuity, anticipation, and the feeling that there’s always something more on its way. Vary its scale, crop, weight, and rhythm instead of repeating the full wordmark.
+          </p>
+
+          <div class="grid-3 mt-2">
+            <!-- 1. Cropped Background -->
+            <div class="surface-cobalt" style="min-height:185px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+              <span class="mono" style="font-size:0.7rem;opacity:0.85;position:relative;z-index:2;">01 · Cropped Website Background</span>
+              <svg viewBox="0 0 200 100" fill="none" style="position:absolute;right:-46px;bottom:-28px;width:230px;opacity:0.22;">
+                <path d="M52 16C31.5 16 15 31.2 15 50C15 68.8 31.5 84 52 84C72.5 84 85 65.5 100 50C115 34.5 127.5 16 148 16C168.5 16 185 31.2 185 50C185 68.8 168.5 84 148 84C127.5 84 115 65.5 100 50C85 34.5 72.5 16 52 16Z" stroke="#F5F1E8" stroke-width="14" stroke-linecap="round"/>
+              </svg>
+              <div style="font-family:var(--font-display);font-size:1.25rem;position:relative;z-index:2;">Depth without clutter.</div>
+            </div>
+
+            <!-- 2. Repeating Pattern -->
+            <div class="surface-tint" style="min-height:185px;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(color-mix(in srgb, var(--kraft) 18%, transparent) 1px, transparent 1px);background-size:14px 14px;">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">02 · Continuous Pattern</span>
+              <svg viewBox="0 0 220 42" fill="none" style="width:100%;">
+                <path d="M18 10C10 10 4 15 4 21C4 27 10 32 18 32C26 32 30 25 36 21C42 17 46 10 54 10C62 10 68 15 68 21C68 27 62 32 54 32C46 32 42 25 36 21C30 17 26 10 18 10Z" stroke="#304FFE" stroke-width="2.5"/>
+                <path d="M88 10C80 10 74 15 74 21C74 27 80 32 88 32C96 32 100 25 106 21C112 17 116 10 124 10C132 10 138 15 138 21C138 27 132 32 124 32C116 32 112 25 106 21C100 17 96 10 88 10Z" stroke="#B88A5A" stroke-width="2.5"/>
+                <path d="M158 10C150 10 144 15 144 21C144 27 150 32 158 32C166 32 170 25 176 21C182 17 186 10 194 10C202 10 208 15 208 21C208 27 202 32 194 32C186 32 182 25 176 21C170 17 166 10 158 10Z" stroke="#304FFE" stroke-width="2.5"/>
+              </svg>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);">Used for envelope liners, wrapping, and dividers.</div>
+            </div>
+
+            <!-- 3. Kraft Mail Packaging -->
+            <div style="min-height:185px;display:flex;flex-direction:column;justify-content:space-between;background:var(--kraft);color:var(--paper);padding:1.5rem;border-radius:var(--radius-lg);corner-shape:squircle;position:relative;overflow:hidden;">
+              <span class="mono" style="font-size:0.7rem;opacity:0.9;">03 · Kraft Packaging Tape</span>
+              <div style="border-top:1.5px dashed color-mix(in srgb, var(--paper) 65%, transparent);border-bottom:1.5px dashed color-mix(in srgb, var(--paper) 65%, transparent);padding:0.65rem 0;display:flex;align-items:center;gap:0.75rem;">
+                <svg width="42" height="22" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="6" stroke-linecap="round"/></svg>
+                <span class="mono" style="font-size:0.74rem;letter-spacing:0.08em;">ALWAYS ON ITS WAY</span>
+              </div>
+              <div style="font-size:0.82rem;opacity:0.9;">Warm Kraft connects to our first physical product.</div>
+            </div>
+
+            <!-- 4. Button & Interaction Detail -->
+            <div class="surface" style="min-height:175px;display:flex;flex-direction:column;justify-content:space-between;">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">04 · Interactive Flow &amp; Loader</span>
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <button class="btn btn-primary" style="gap:0.55rem;" onclick="showToast('On its way!')">
+                  <svg width="24" height="13" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#F5F1E8" stroke-width="9" stroke-linecap="round"/></svg>
+                  Track dispatch
+                </button>
+              </div>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);">Subtle OO dash motion guides loading &amp; status states.</div>
+            </div>
+
+            <!-- 5. Image Frame Accent -->
+            <div class="surface" style="min-height:175px;display:flex;flex-direction:column;justify-content:space-between;">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">05 · Social &amp; Card Corner</span>
+              <div class="sq-md" style="padding:1rem;background:var(--cobalt-soft);display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-family:var(--font-display);font-weight:600;color:var(--cobalt);">Dispatch 08</span>
+                <svg width="46" height="24" viewBox="0 0 78 42" fill="none"><path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="6" class="oo-anim-dash"/></svg>
+              </div>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);">Paired with G2 squircle cards &amp; social templates.</div>
+            </div>
+
+            <!-- 6. Continuous Line -->
+            <div class="surface-tint" style="min-height:175px;display:flex;flex-direction:column;justify-content:space-between;">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">06 · Future-Proof Identity</span>
+              <svg viewBox="0 0 180 42" fill="none" style="width:100%;">
+                <path d="M21 8C13.2 8 7 13.8 7 21C7 28.2 13.2 34 21 34C28.8 34 33.4 27 39 21C44.6 15 49.2 8 57 8C64.8 8 71 13.8 71 21C71 28.2 64.8 34 57 34C49.2 34 44.6 27 39 21C33.4 15 28.8 8 21 8Z" stroke="#304FFE" stroke-width="3.5" class="oo-anim-dash"/>
+                <path d="M90 21H170" stroke="#B88A5A" stroke-width="2" stroke-dasharray="6 6"/>
+              </svg>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);">Works beyond mail—for books, games, and digital drops.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. PHOTOGRAPHY -->
+      <section class="section" id="photography">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">10</span>Photography Direction</div>
+          <h2 class="sec-title">Natural light, calm curiosity.</h2>
+          <div class="grid-3 mt-2">
+            <article class="photo-card">
+              <div class="photo-frame"><img src="public/images/envelope-flatlay.jpg" alt="Envelope flat-lay" onerror="this.style.display='none'" /></div>
+              <div class="photo-info"><h4>Editorial Flat-Lay</h4><p>Warm paper surfaces with clean daylight shadows.</p></div>
+            </article>
+            <article class="photo-card">
+              <div class="photo-frame"><img src="public/images/zine-closeup.jpg" alt="Zine close-up" onerror="this.style.display='none'" /></div>
+              <div class="photo-info"><h4>Print Detail</h4><p>Close framing celebrating ink, folds, and paper grain.</p></div>
+            </article>
+            <article class="photo-card">
+              <div class="photo-frame"><img src="public/images/archive-desk.jpg" alt="Archive desk" onerror="this.style.display='none'" /></div>
+              <div class="photo-info"><h4>Real-World Context</h4><p>Objects photographed in warm, everyday environments.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. DEPARTMENT IDENTITY (3-COLOUR ADAPTED) -->
+      <section class="section" id="department">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">11</span>Department of Nonsensical Things</div>
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <h2 class="sec-title">Fictional institution, unified palette.</h2>
+              <p class="sec-lead">Retains its circular seal, Office of Trivialities designation, Est. 1924 heritage, and motto <em>Nothing Too Trivial</em>—adapted strictly into Electric Cobalt and Ink Black on Warm Paper.</p>
+              <div class="mt-2" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <span class="badge cobalt">EST. 1924</span>
+                <span class="badge">NEW DELHI</span>
+                <span class="badge ink">OFFICE OF TRIVIALITIES</span>
+              </div>
+            </div>
+            <div class="surface" style="display:grid;place-items:center;padding:2rem;">
+              <div class="dnt-seal-recolored">
+                <!-- Inline SVG Seal rendered strictly in Cobalt #304FFE -->
+                <svg viewBox="0 0 180 180" width="164" height="164" fill="none" role="img" aria-label="The Department of Nonsensical Things Seal in Electric Cobalt">
+                  <circle cx="90" cy="90" r="80" stroke="#304FFE" stroke-width="2.5"/>
+                  <circle cx="90" cy="90" r="71" stroke="#304FFE" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <circle cx="90" cy="90" r="46" stroke="#304FFE" stroke-width="1.5"/>
+                  <text x="90" y="34" text-anchor="middle" fill="#304FFE" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="500" letter-spacing="1.2">DEPT. OF NONSENSICAL</text>
+                  <text x="90" y="152" text-anchor="middle" fill="#304FFE" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="500" letter-spacing="1.2">EST. 1924 · NEW DELHI</text>
+                  <text x="90" y="86" text-anchor="middle" fill="#171717" font-family="'Bricolage Grotesque', sans-serif" font-size="13" font-weight="700">OFFICE OF</text>
+                  <text x="90" y="102" text-anchor="middle" fill="#171717" font-family="'Bricolage Grotesque', sans-serif" font-size="11.5" font-weight="600">TRIVIALITIES</text>
+                </svg>
+              </div>
+              <span class="mono mt-1" style="font-size:0.7rem;color:var(--ink-muted);">3-Colour Adapted Seal · Zero Extra Hues</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. BRAND VOICE -->
+      <section class="section" id="voice">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">12</span>Brand Voice</div>
+          <h2 class="sec-title">Smart, warm, understated.</h2>
+          <div class="grid-2 mt-2">
+            <div class="surface">
+              <span class="badge cobalt">SOONISH</span>
+              <p class="mt-1" style="font-family:var(--font-display);font-size:1.25rem;">“We invented a fictional government department so it could send you things that do.”</p>
+            </div>
+            <div class="surface-tint">
+              <span class="badge ink">Departmental</span>
+              <p class="mt-1" style="font-family:var(--font-display);font-size:1.25rem;">“Pursuant to nothing in particular, your monthly envelope is now on its way.”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. DIGITAL & 14. PHYSICAL APPLICATIONS -->
+      <section class="section" id="digital">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">13</span>Digital Applications</div>
+          <h2 class="sec-title">Soft, inviting screens.</h2>
+          <div class="grid-2 mt-2">
+            <div class="surface-cobalt">
+              <span class="mono" style="font-size:0.7rem;opacity:0.8;">Subscription Card</span>
+              <h3 class="mt-1" style="font-size:1.65rem;">Dispatch 08 is quietly taking shape.</h3>
+              <p class="mt-1" style="font-size:0.9rem;opacity:0.88;">Join before the 28th to receive this month’s envelope from New Delhi.</p>
+              <button class="btn mt-2" style="background:var(--paper);color:var(--cobalt);" onclick="openModal()">Reserve a spot →</button>
+            </div>
+            <div class="surface">
+              <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">Email Announcement</span>
+              <h3 class="mt-1" style="font-size:1.45rem;">Your envelope left the desk.</h3>
+              <p class="mt-1" style="font-size:0.9rem;color:var(--ink-secondary);">No tracking link drama—just a small confirmation that something interesting is headed your way.</p>
+              <div class="mt-2 progress-track"><div class="progress-fill" style="width:45%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="physical">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">14</span>Physical Applications</div>
+          <h2 class="sec-title">Kraft warmth meets Cobalt clarity.</h2>
+          <p class="sec-lead">Physical touchpoints lean on Kraft Brown and Warm Paper for tactile, collectible warmth—while Cobalt Blue and the OO motif anchor every piece back to SOONISH.</p>
+          <div class="grid-3 mt-2">
+            <div style="background:var(--kraft);color:var(--paper);padding:1.5rem;border-radius:var(--radius-lg);corner-shape:squircle;">
+              <span class="mono" style="font-size:0.68rem;opacity:0.88;">Monthly Envelope</span>
+              <h4 class="mt-1" style="font-size:1.15rem;">Kraft Brown stock</h4>
+              <p class="mt-1" style="font-size:0.85rem;opacity:0.9;">Sealed with Cobalt postal stamp, Warm Paper address label, and derived ink typography.</p>
+            </div>
+            <div class="surface">
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">Mini-Zine &amp; Postcards</span>
+              <h4 class="mt-1" style="font-size:1.15rem;">Cobalt + Kraft riso</h4>
+              <p class="mt-1" style="font-size:0.85rem;color:var(--ink-secondary);">Printed on uncoated Warm Paper with subtle repeating OO liners and folds.</p>
+            </div>
+            <div class="surface-cobalt">
+              <span class="mono" style="font-size:0.68rem;opacity:0.8;">Stickers &amp; Future Goods</span>
+              <h4 class="mt-1" style="font-size:1.15rem;">Beyond the mail club</h4>
+              <p class="mt-1" style="font-size:0.85rem;opacity:0.88;">G2 squircle stickers, books, apparel, and objects unified by Cobalt and the OO mark.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. USAGE GUIDELINES -->
+      <section class="section" id="usage">
+        <div class="section-inner">
+          <div class="eyebrow"><span class="num">15</span>Usage Guidelines</div>
+          <h2 class="sec-title">Summary &amp; guardrails.</h2>
+          <div class="grid-2 mt-2">
+            <div class="surface">
+              <h3 style="font-size:1.2rem;color:var(--cobalt);">✓ Always</h3>
+              <ul style="margin:0.85rem 0 0;padding-left:1.2rem;font-size:0.9rem;line-height:1.85;color:var(--ink-secondary);">
+                <li>Lead with Cobalt Blue (<code>#304FFE</code>), Kraft Brown (<code>#B88A5A</code>), and Warm Paper (<code>#F5F1E8</code>)</li>
+                <li>Use derived dark ink (<code>#1F1B17</code>) strictly for readable typography and subtle rules</li>
+                <li>Vary the connected OO motif (cropped, outline, pattern, continuous line)</li>
+                <li>Apply G2-continuous squircle corners consistently across digital UI</li>
+              </ul>
+            </div>
+            <div class="surface-ink">
+              <h3 style="font-size:1.2rem;">✕ Never</h3>
+              <ul style="margin:0.85rem 0 0;padding-left:1.2rem;font-size:0.9rem;line-height:1.85;opacity:0.88;">
+                <li>Introduce lime, orange, pink, green, yellow, purple, or extra accent hues</li>
+                <li>Restrict SOONISH’s parent identity to envelopes or postal graphics</li>
+                <li>Repeat the full wordmark everywhere instead of using the OO graphic language</li>
+                <li>Return to brutalist hard drop shadows or heavy black rectangular borders</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Dialog -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <span class="badge cobalt">Preview Dialog</span>
+      <h3 id="modalTitle" class="mt-1" style="font-size:1.5rem;">Something is on its way.</h3>
+      <p class="mt-1" style="font-size:0.92rem;color:var(--ink-secondary);">This modal uses G2-continuous 34px curvature, Warm Paper surface hierarchy, and a single primary Cobalt action.</p>
+      <div style="display:flex;justify-content:flex-end;gap:0.6rem;margin-top:1.5rem;">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn btn-primary" onclick="closeModal();showToast('Spot reserved for Dispatch 08')">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    // Mobile sidebar
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    menuToggle?.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Active section observer
+    const navLinks = Array.from(document.querySelectorAll('#navList a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => obs.observe(s));
+
+    // Toast
+    const toast = document.getElementById('toast');
+    let tmr;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => toast.classList.remove('show'), 1900);
+    }
+
+    // Swatch copy
+    document.querySelectorAll('.swatch-card[data-hex]').forEach(el => {
+      el.addEventListener('click', () => {
+        const hex = el.dataset.hex;
+        navigator.clipboard?.writeText(hex).then(() => showToast(`Copied ${hex}`)).catch(() => showToast(hex));
+      });
+    });
+
+    // Tabs
+    const tabTexts = {
+      tab1: 'A sealed kraft envelope with an unlabelled mini-zine and one peculiar request.',
+      tab2: '1× Letter from the Office, 1× Risograph mini-zine, 1× Reply postcard, 2× Squircle stickers.',
+      tab3: 'Closes 28th · Sealed in New Delhi · Arrives within 5–7 days.'
+    };
+    document.querySelectorAll('#demoTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demoTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tabContent').textContent = tabTexts[btn.dataset.panel];
+      });
+    });
+
+    // Quantity stepper
+    let qty = 1;
+    const qtyVal = document.getElementById('qtyVal');
+    document.getElementById('qtyMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); qtyVal.textContent = qty; });
+    document.getElementById('qtyPlus').addEventListener('click', () => { qty = Math.min(10, qty + 1); qtyVal.textContent = qty; });
+
+    // Modal
+    const modal = document.getElementById('demoModal');
+    function openModal() { modal.classList.add('open'); }
+    function closeModal() { modal.classList.remove('open'); }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>
